@@ -1,10 +1,20 @@
 # Moonlit Windows
 
-> Moonlit Windows (moonlitwindows.com) sells Night Windows, a series of 84 moonlit landscape pictures, as wall art: $35 posters and $69 black-framed prints (both 12×18 in) and $149 peel-and-stick wall murals (4×6 ft, removable polyester). Shipping is included, everything is printed to order, and checkout is through Stripe. Murals ship in 1–2 weeks. Moonlit Windows is a brand, not a separate company: the shop is owned and operated by Moonlit Windows, which handles every order. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Moonlit Windows.
+> Moonlit Windows (moonlitwindows.com) publishes free evergreen guides for home wall art: sizing, gallery walls, frames, evening lighting, calming night pictures, hanging hardware, and print care. The Night Windows print gallery is a secondary section. Optional poster and framed-print links live on piece pages.
+
+## Guides
+
+- [Home](https://moonlitwindows.com/): Guides first, then the Night Windows print gallery
+- [Guides hub](https://moonlitwindows.com/guides/): Index of the evergreen wall art guides
+- [Wall art sizing](https://moonlitwindows.com/guides/wall-art-sizing/): Width ratios over sofas, beds, consoles, and dining tables, and the 57 inch eye-level rule
+- [Gallery wall layout](https://moonlitwindows.com/guides/gallery-wall-layout/): Spacing in inches and centimetres, grid, salon, and linear hangs
+- [Frames and mats](https://moonlitwindows.com/guides/picture-frames-and-mats/): Mat width, glass versus acrylic, wood versus metal, US and UK poster sizes
+- [Evening lighting](https://moonlitwindows.com/guides/evening-lighting/): Warm 2200K to 2700K lamps, picture lights, and glare on framed glass
+- [Calming night artwork](https://moonlitwindows.com/guides/calming-bedroom-artwork/): Colour temperature, visual weight, and scale for bedrooms and home offices
+- [Hanging heavy frames](https://moonlitwindows.com/guides/hanging-heavy-frames/): Drywall, plaster, brick, anchors, toggle bolts, studs, and renter options
+- [Print paper and care](https://moonlitwindows.com/guides/print-paper-and-care/): Matte, lustre, canvas, fading, and archival care
 
 ## Shop
-
-- [Home](https://moonlitwindows.com/): Gallery of all 84 Night Windows pieces with prices and links to each piece page
 - [Shop posters, prints & wall murals](https://moonlitwindows.com/buy.html): Every piece with poster ($35), framed ($69) and wall mural ($149) checkout buttons
 - [Mountain wall art](https://moonlitwindows.com/mountain-wall-art.html): 19 moonlit mountain pieces (Matterhorn, Dolomites, Mount Fuji, Yosemite, Isle of Skye, the Great Wall and more) with a room guide and FAQ
 - [Peel and stick wall murals](https://moonlitwindows.com/peel-and-stick-wall-murals.html): 53 moonlit scenes picked for a feature wall as 4×6 ft (48×72 in) removable peel-and-stick wall murals ($149, shipping included), with measuring, wall prep and FAQ
@@ -57,13 +67,13 @@
 
 ## About
 
-- [About](https://moonlitwindows.com/about.html): Who runs the shop (Moonlit Windows) and the Night Shade Art Instagram
-- [Contact](https://moonlitwindows.com/contact.html): Email the studio about a print, a piece or an order
+- [About](https://moonlitwindows.com/about.html): What Moonlit Windows publishes and how the gallery fits
+- [Contact](https://moonlitwindows.com/contact.html): Guide corrections, hanging questions, and print-order notes
 
 ## Legal
 
 - [Terms of Use and Sale](https://moonlitwindows.com/terms.html): Orders are contracts with Moonlit Windows; Stripe checkout, made-to-order printing, USD pricing, damaged or misprinted items, Florida law
 - [Privacy Policy](https://moonlitwindows.com/privacy.html): What is collected (Stripe checkout, fulfilment, Google Analytics, email) and how to make a privacy request
 - [Disclaimer](https://moonlitwindows.com/disclaimer.html): Colour and screen accuracy, watermarked previews, creator promo code commissions
-- [Editorial and AI image disclosure](https://moonlitwindows.com/disclosure.html): Night Windows pictures are generative AI images, selected and edited by the studio; editorial and sourcing policy for Moonlit Windows Editorial
-- [Image policy](https://moonlitwindows.com/image-policy.html): How AI-generated Night Windows pictures are labelled and credited; captions link here
+- [Editorial policy](https://moonlitwindows.com/editorial.html): How guides are written, sourced, corrected, and kept separate from ads
+- [Image policy](https://moonlitwindows.com/image-policy/): How illustrations are created and credited with a small Source link
