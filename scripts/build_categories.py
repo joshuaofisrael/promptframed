@@ -392,6 +392,7 @@ def nav_html(p: str) -> str:
     sce = "\n".join(f'              <a href="{p}{s["file"]}">{esc(s["label"])}</a>' for s in SCENES)
     room = "\n".join(f'              <a href="{p}{r["file"]}">{esc(r["label"])}</a>' for r in ROOMS[:2])
     return f'''<nav class="nav" aria-label="Primary" data-nav="cats">
+        <a href="{p}guides/">Guides</a>
         <a href="{p}#gallery">Gallery</a>
         <details class="nav-browse">
           <summary>Categories</summary>
@@ -408,13 +409,9 @@ def nav_html(p: str) -> str:
             </div>
           </div>
         </details>
-        <a href="{p}night-windows.html">The series</a>
-        <a href="{p}buy.html">Shop Posters, Prints &amp; Wall Murals</a>
-        <a href="{p}guide-print-sizes.html">Print sizes</a>
-        <a href="{p}how-it-works.html">How it works</a>
+        <a href="{p}buy.html">Prints</a>
         <a href="{p}about.html">About</a>
         <a href="{p}contact.html">Contact</a>
-        <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>
         <script>document.addEventListener("click",function(e){{document.querySelectorAll("details.nav-browse[open]").forEach(function(d){{if(!d.contains(e.target))d.removeAttribute("open")}})}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")document.querySelectorAll("details.nav-browse[open]").forEach(function(d){{d.removeAttribute("open")}})}});</script>
       </nav>'''
 

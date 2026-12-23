@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://moonlitwindows.com/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://moonlitwindows.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/wall-art-sizing/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/gallery-wall-layout/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/picture-frames-and-mats/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/evening-lighting/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/calming-bedroom-artwork/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/hanging-heavy-frames/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/guides/print-paper-and-care/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/image-policy/</loc><lastmod>2026-12-23</lastmod></url>
   <url>
     <loc>https://moonlitwindows.com/night-windows.html</loc><lastmod>2026-10-28</lastmod>
     <image:image><image:loc>https://moonlitwindows.com/assets/night-windows-contact-sheet.jpg</image:loc></image:image>
   </url>
   <url><loc>https://moonlitwindows.com/buy.html</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://moonlitwindows.com/about.html</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://moonlitwindows.com/contact.html</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://moonlitwindows.com/about.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://moonlitwindows.com/contact.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://moonlitwindows.com/how-it-works.html</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://moonlitwindows.com/guide-print-sizes.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://moonlitwindows.com/moon-poster-bedroom.html</loc><lastmod>2026-11-19</lastmod><image:image><image:loc>https://moonlitwindows.com/assets/26-banff-lake-louise-moon.jpg</image:loc></image:image></url>
@@ -357,9 +366,9 @@
   <url><loc>https://moonlitwindows.com/european-wall-art.html</loc><lastmod>2026-10-19</lastmod><image:image><image:loc>https://moonlitwindows.com/assets/38-neuschwanstein-castle-moon.jpg</image:loc></image:image></url>
   <url><loc>https://moonlitwindows.com/llms.txt</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://moonlitwindows.com/terms.html</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://moonlitwindows.com/privacy.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://moonlitwindows.com/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://moonlitwindows.com/disclosure.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://moonlitwindows.com/image-policy.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://moonlitwindows.com/editorial.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://moonlitwindows.com/disclaimer.html</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://moonlitwindows.com/browse.html</loc><lastmod>2026-10-28</lastmod><image:image><image:loc>https://moonlitwindows.com/assets/night-windows-contact-sheet.jpg</image:loc></image:image></url>
   <url><loc>https://moonlitwindows.com/iceland-nordic-wall-art.html</loc><lastmod>2026-10-28</lastmod><image:image><image:loc>https://moonlitwindows.com/assets/63-kirkjufell-waterfall-moon.jpg</image:loc></image:image></url>
