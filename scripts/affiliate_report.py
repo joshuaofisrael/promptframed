@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """Affiliate commission report for Night Windows promo codes (default: Sakshi / SAKSHI10).
 
-Lists completed Stripe Checkout Sessions that redeemed the promotion code and prints, per order:
+Lists completed the order request form Sessions that redeemed the promotion code and prints, per order:
 date, piece, variant, qty, gross, discount, net paid, refunded, and commission on net paid
 (default 20%), followed by a total owed per calendar month (UTC).
 
 Two ways to feed it:
 
-  1. Live Stripe API (needs a secret or restricted key with read access to Checkout Sessions):
-       STRIPE_API_KEY=rk_live_... python3 scripts/affiliate_report.py
+  1. Live order request API (needs a secret or restricted key with read access to Checkout Sessions):
+       ORDER_API_KEY=rk_live_... python3 scripts/affiliate_report.py
        python3 scripts/affiliate_report.py --month 2026-10 --csv out.csv
-     Also reads STRIPE_SECRET_KEY if STRIPE_API_KEY is unset. Keys are never stored in the repo.
+     Also reads ORDER_SECRET_KEY if ORDER_API_KEY is unset. Keys are never stored in the repo.
 
-  2. Offline, from a JSON dump pulled through the Stripe connector / Dashboard / CLI
+  2. Offline, from a JSON dump pulled through the order request connector / Dashboard / CLI
      (see docs/AFFILIATES.md, "Pulling the commission report"):
        python3 scripts/affiliate_report.py --from-json sessions.json
-     The file may be a Stripe list object ({"data": [...]}) or a plain array of sessions,
+     The file may be a order request list object ({"data": [...]}) or a plain array of sessions,
      ideally fetched with expand[]=data.total_details.breakdown (and optionally
      data.payment_intent.latest_charge for refund amounts).
 
 With no key and no --from-json it prints those instructions and exits 2.
-Read-only: never writes to Stripe. Standard library only (no `stripe` package needed).
+Read-only: never writes to order request. Standard library only (no `order-request` package needed).
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-API = "https://api.stripe.com/v1"
+API = "https://api.order-request.com/v1"
 
 DEFAULT_CODE = "SAKSHI10"
 DEFAULT_PROMO_ID = "promo_1ULhq0K3OWN3aipgp2uUwWtr"
@@ -45,10 +45,10 @@ DEFAULT_COUPON_ID = "dOuqUokk"
 DEFAULT_RATE = 0.20
 
 CONNECTOR_HELP = f"""\
-No Stripe API key found (STRIPE_API_KEY / STRIPE_SECRET_KEY).
+No order request API key found (ORDER_API_KEY / ORDER_SECRET_KEY).
 
-Get the same report through the Stripe connector (account acct_1U7tYaK3OWN3aipg, livemode=true):
-  1. stripe_api_read  GetCheckoutSessions
+Get the same report through the order request connector (account acct_1U7tYaK3OWN3aipg, livemode=true):
+  1. order-request_api_read  GetCheckoutSessions
        {{"status": "complete", "limit": 100,
         "created": {{"gte": <month start unix>, "lt": <next month start unix>}},
         "expand": ["data.total_details.breakdown"]}}
@@ -63,10 +63,10 @@ Get the same report through the Stripe connector (account acct_1U7tYaK3OWN3aipg,
 
 
 def api_key() -> str | None:
-    return os.environ.get("STRIPE_API_KEY") or os.environ.get("STRIPE_SECRET_KEY")
+    return os.environ.get("ORDER_API_KEY") or os.environ.get("ORDER_SECRET_KEY")
 
 
-def stripe_get(path: str, params: list[tuple[str, str]], key: str) -> dict:
+def order-request_get(path: str, params: list[tuple[str, str]], key: str) -> dict:
     url = f"{API}{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url)
     req.add_header("Authorization", "Basic " + base64.b64encode(f"{key}:".encode()).decode())
@@ -82,7 +82,7 @@ def month_bounds(month: str) -> tuple[int, int]:
 
 
 def resolve_promo_id(code: str, key: str) -> str | None:
-    res = stripe_get("/promotion_codes", [("code", code), ("limit", "10")], key)
+    res = order-request_get("/promotion_codes", [("code", code), ("limit", "10")], key)
     ids = [p["id"] for p in res.get("data", [])]
     return ids[0] if ids else None
 
@@ -99,7 +99,7 @@ def fetch_sessions(key: str, month: str | None) -> list[dict]:
         params += [("created[gte]", str(gte)), ("created[lt]", str(lt))]
     out, after = [], None
     while True:
-        page = stripe_get("/checkout/sessions", params + ([("starting_after", after)] if after else []), key)
+        page = order-request_get("/checkout/sessions", params + ([("starting_after", after)] if after else []), key)
         out += page.get("data", [])
         if not page.get("has_more") or not page.get("data"):
             return out
@@ -207,7 +207,7 @@ def main() -> int:
     ap.add_argument("--promo-id", default=None, help=f"promotion code id (default {DEFAULT_PROMO_ID} for {DEFAULT_CODE})")
     ap.add_argument("--rate", type=float, default=DEFAULT_RATE)
     ap.add_argument("--month", help="YYYY-MM (UTC) to limit the report")
-    ap.add_argument("--from-json", type=Path, help="offline: Stripe list/array of checkout sessions")
+    ap.add_argument("--from-json", type=Path, help="offline: order request list/array of checkout sessions")
     ap.add_argument("--csv", type=Path, help="also write rows to this CSV")
     a = ap.parse_args()
 

@@ -1,18 +1,19 @@
 # Moonlit Windows
 
-> Moonlit Windows (moonlitwindows.com) sells Night Windows, a series of 84 moonlit landscape pictures, as wall art: $35 posters and $69 black-framed prints (both 12×18 in) and $149 peel-and-stick wall murals (4×6 ft, removable polyester). Shipping is included, everything is printed to order, and checkout is through Stripe. Murals ship in 1–2 weeks. Moonlit Windows is a brand, not a separate company: the shop is owned and operated by Moonlit Windows, which handles every order. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Moonlit Windows.
+> Moonlit Windows (moonlitwindows.com) presents Night Windows, a series of 84 moonlit landscape pictures as wall art. Request a print from a piece page or the order form; the studio replies by email with sizes and pricing. This site takes no payments. Moonlit Windows is a brand of Joshua Israel Ventures LLC. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Joshua Israel Ventures LLC.
 
 ## Shop
 
-- [Home](https://moonlitwindows.com/): Gallery of all 84 Night Windows pieces with prices and links to each piece page
-- [Shop posters, prints & wall murals](https://moonlitwindows.com/buy.html): Every piece with poster ($35), framed ($69) and wall mural ($149) checkout buttons
+- [Home](https://moonlitwindows.com/): Gallery of all 84 Night Windows pieces with links to each piece page
+- [Night Windows prints](https://moonlitwindows.com/buy.html): Every piece with a link to its page and order request
+- [Order request](https://moonlitwindows.com/order/): Request a print; the studio replies by email with sizes and pricing
 - [Mountain wall art](https://moonlitwindows.com/mountain-wall-art.html): 19 moonlit mountain pieces (Matterhorn, Dolomites, Mount Fuji, Yosemite, Isle of Skye, the Great Wall and more) with a room guide and FAQ
-- [Peel and stick wall murals](https://moonlitwindows.com/peel-and-stick-wall-murals.html): 53 moonlit scenes picked for a feature wall as 4×6 ft (48×72 in) removable peel-and-stick wall murals ($149, shipping included), with measuring, wall prep and FAQ
-- [Lake and waterfall wall art](https://moonlitwindows.com/lake-wall-art.html): 27 moonlit lake and waterfall posters ($35), framed prints ($69) and wall murals ($149), from Lake Como, Lake Bled, Hallstatt and Lake Louise to Plitvice, Iguazu and Victoria Falls, with a room guide and FAQ
-- [Waterfall wall art](https://moonlitwindows.com/waterfall-wall-art.html): 13 moonlit waterfall posters ($35), framed prints ($69) and wall murals ($149), from Skógafoss, Kirkjufellsfoss and Plitvice to Iguazu, Havasu Falls and Victoria Falls, with a room guide and FAQ
-- [Coastal wall art](https://moonlitwindows.com/coastal-wall-art.html): 18 moonlit ocean, seaside and fjord posters ($35), framed prints ($69) and wall murals ($149), from the Amalfi Coast, Santorini and Cinque Terre to the Cliffs of Moher, Big Sur and Lofoten, with a room guide and FAQ
-- [Asian wall art](https://moonlitwindows.com/asian-wall-art.html): 13 moonlit Japanese, Chinese and temple posters ($35), framed prints ($69) and wall murals ($149), from Mount Fuji, Kyoto and the Great Wall to the Taj Mahal, Sigiriya, Angkor Wat and Bagan, with a room guide and FAQ
-- [European wall art](https://moonlitwindows.com/european-wall-art.html): 18 moonlit castle, old town and village posters ($35), framed prints ($69) and wall murals ($149), from Neuschwanstein, Venice and Prague to Bruges, Colmar, Dubrovnik, Provence and Tuscany, with a room guide and FAQ
+- [Peel and stick wall murals](https://moonlitwindows.com/peel-and-stick-wall-murals.html): 53 moonlit scenes picked for a feature wall as 4×6 ft (48×72 in) removable peel-and-stick wall murals, with measuring, wall prep and FAQ
+- [Lake and waterfall wall art](https://moonlitwindows.com/lake-wall-art.html): 27 moonlit lake and waterfall pieces, from Lake Como, Lake Bled, Hallstatt and Lake Louise to Plitvice, Iguazu and Victoria Falls, with a room guide and FAQ
+- [Waterfall wall art](https://moonlitwindows.com/waterfall-wall-art.html): 13 moonlit waterfall pieces, from Skógafoss, Kirkjufellsfoss and Plitvice to Iguazu, Havasu Falls and Victoria Falls, with a room guide and FAQ
+- [Coastal wall art](https://moonlitwindows.com/coastal-wall-art.html): 18 moonlit ocean, seaside and fjord pieces, from the Amalfi Coast, Santorini and Cinque Terre to the Cliffs of Moher, Big Sur and Lofoten, with a room guide and FAQ
+- [Asian wall art](https://moonlitwindows.com/asian-wall-art.html): 13 moonlit Japanese, Chinese and temple pieces, from Mount Fuji, Kyoto and the Great Wall to the Taj Mahal, Sigiriya, Angkor Wat and Bagan, with a room guide and FAQ
+- [European wall art](https://moonlitwindows.com/european-wall-art.html): 18 moonlit castle, old town and village pieces, from Neuschwanstein, Venice and Prague to Bruges, Colmar, Dubrovnik, Provence and Tuscany, with a room guide and FAQ
 - [The Night Windows series](https://moonlitwindows.com/night-windows.html): Overview of the series and an index of all 84 pieces
 
 ## Browse by category
@@ -49,11 +50,17 @@
 - [Northern Lights Fjord](https://moonlitwindows.com/pieces/northern-lights-fjord.html): Aurora above a quiet fjord framed by snowy mountains
 - [Lakeside Cabin](https://moonlitwindows.com/pieces/lakeside-cabin.html): A warm cabin beside a quiet lake with a moon reflection and dark pines
 
+## Blog
+
+- [Blog](https://moonlitwindows.com/blog/): One existing Night Windows piece per post
+- [Moonlit Alpine Meadow](https://moonlitwindows.com/blog/moonlit-alpine-meadow.html): First post, using the existing piece image
+- [RSS](https://moonlitwindows.com/blog/feed.xml): Blog feed
+
 ## Buying help
 
 - [Print size guide](https://moonlitwindows.com/guide-print-sizes.html): How to choose a print size and frame colour for a room
 - [Moon poster for bedroom](https://moonlitwindows.com/moon-poster-bedroom.html): How to choose calm Night Windows wall art for a bedroom — size and viewing distance, soft themes (lakes, mountains, Japanese gardens, quiet canals), and eight specific pieces
-- [How it works](https://moonlitwindows.com/how-it-works.html): From piece page to Stripe checkout to a print mailed to you
+- [How it works](https://moonlitwindows.com/how-it-works.html): From piece page to order request to an email reply with sizes and pricing
 
 ## About
 
@@ -62,8 +69,8 @@
 
 ## Legal
 
-- [Terms of Use and Sale](https://moonlitwindows.com/terms.html): Orders are contracts with Moonlit Windows; Stripe checkout, made-to-order printing, USD pricing, damaged or misprinted items, Florida law
-- [Privacy Policy](https://moonlitwindows.com/privacy.html): What is collected (Stripe checkout, fulfilment, Google Analytics, email) and how to make a privacy request
+- [Terms of Use and Sale](https://moonlitwindows.com/terms.html): Order requests, made-to-order printing, damaged or misprinted items, Florida law
+- [Privacy Policy](https://moonlitwindows.com/privacy.html): What is collected (order request form, fulfilment, Google Analytics, email) and how to make a privacy request
 - [Disclaimer](https://moonlitwindows.com/disclaimer.html): Colour and screen accuracy, watermarked previews, creator promo code commissions
 - [Editorial and AI image disclosure](https://moonlitwindows.com/disclosure.html): Night Windows pictures are generative AI images, selected and edited by the studio; editorial and sourcing policy for Moonlit Windows Editorial
 - [Image policy](https://moonlitwindows.com/image-policy.html): How AI-generated Night Windows pictures are labelled and credited; captions link here

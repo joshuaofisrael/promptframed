@@ -19,7 +19,7 @@ New piece pages ship with GA4 + Product/Offer/ImageObject/BreadcrumbList JSON-LD
 Also refreshes the night-windows.html hub (fifty pieces), the buy.html hero
 copy, the piece-45 next link, and "More windows like this" related-piece
 cross-links in both directions.
-Buy blocks are filled from products.json by scripts/apply_stripe_links.py; then
+Buy blocks are filled from products.json by scripts/apply_order_links.py; then
 scripts/build_grid_thumbs.py adds watermarked grid thumbnails + srcset.
 Does NOT git commit or push, and never watermarks gallery/*.png or print masters.
 """
@@ -244,13 +244,13 @@ HUB_THEMES = [
 BUY_META_DESC = (
     "Buy Night Windows moonlit landscape prints — fifty windows including Meteora, "
     "Lauterbrunnen, Mount Fuji, Iguazu Falls, and the Isle of Skye. $35 poster or $69 framed, 12×18, "
-    "shipping included. Stripe checkout."
+    "shipping included. the order request form."
 )
 BUY_HERO = (
     "Fifty moonlit windows, printed for your wall — from Meteora’s cliff-top monasteries and "
     "the Lauterbrunnen waterfall to the Chureito Pagoda under Mount Fuji, the falls of Iguazu, and "
     "the Old Man of Storr on the Isle of Skye. Choose a 12×18 enhanced matte poster or the same print "
-    "in a black frame. Shipping is included, and each button opens secure Stripe checkout."
+    "in a black frame. Shipping is included, and each button opens secure the order request form."
 )
 
 NEXT_BY_SLUG = {
@@ -418,7 +418,7 @@ def append_products(piece: dict) -> None:
                 "framedUrl": None,
                 "status": "placeholder",
             },
-            "stripe": {
+            "order-request": {
                 "posterUrl": None,
                 "framedUrl": None,
                 "status": "placeholder",
@@ -579,7 +579,7 @@ def piece_html(piece: dict, width: int, height: int) -> str:
 def write_piece_page(piece: dict, width: int, height: int) -> None:
     path = PIECES / f"{piece['slug']}.html"
     if path.exists() and "<!-- buy:start -->" in path.read_text(encoding="utf-8"):
-        # Already converted by apply_stripe_links.py; don't clobber live buy buttons.
+        # Already converted by apply_order_links.py; don't clobber live buy buttons.
         print(f"  piece page: keep existing {path.relative_to(ROOT)} (buy block applied)")
         return
     path.write_text(piece_html(piece, width, height), encoding="utf-8")
@@ -651,7 +651,7 @@ def buy_card(piece: dict, orientation: str) -> str:
 
 
 def update_buy(pieces_meta: list[tuple[dict, str]]) -> None:
-    """Add placeholder cards inside the buy:start/buy:end grid (apply_stripe_links.py
+    """Add placeholder cards inside the buy:start/buy:end grid (apply_order_links.py
     regenerates the whole grid from products.json afterwards) + refresh hero copy."""
     html = BUY_PATH.read_text(encoding="utf-8")
     if pieces_meta[0][0]["slug"] not in html:
@@ -816,7 +816,7 @@ def update_series_hub() -> None:
     <p>New this drop: {new_drop}.</p>
     <h2>Find your window</h2>
 {themes}
-    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. Stripe checkout is live for poster and framed prints.</p>
+    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. the order request form is live for poster and framed prints.</p>
     <p><a class="btn secondary" href="./guide-print-sizes.html">Print size guide</a> · <a class="btn secondary" href="./#gallery">Full gallery</a></p>
   </div>
   <footer class="site-footer">
@@ -896,8 +896,8 @@ def main() -> None:
     import seo_image_sitemap
     seo_image_sitemap.main()
     print("\nDone. Next: python3 scripts/watermark_for_social.py 46-meteora-monasteries-moon 47-lauterbrunnen-valley-moon \\")
-    print("  48-mount-fuji-pagoda-moon 49-iguazu-falls-moon 50-isle-of-skye-storr-moon, push, Stripe links,")
-    print("then python3 scripts/apply_stripe_links.py && --check, then python3 scripts/build_grid_thumbs.py.")
+    print("  48-mount-fuji-pagoda-moon 49-iguazu-falls-moon 50-isle-of-skye-storr-moon, push, order request links,")
+    print("then python3 scripts/apply_order_links.py && --check, then python3 scripts/build_grid_thumbs.py.")
 
 
 if __name__ == "__main__":

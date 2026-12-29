@@ -21,9 +21,9 @@ Run from anywhere:
   python3 scripts/publish_pieces_51_55.py --check       # read-only structural checks
   python3 scripts/publish_pieces_51_55.py --ping        # AFTER commit+push: wait for deploy, IndexNow-ping new + changed URLs
 
-Re-run the SAME command after the Stripe links (posterUrl, framedUrl, muralUrl) are in
+Re-run the SAME command after the order request links (posterUrl, framedUrl, muralUrl) are in
 products.json: it rewires the buy blocks of pieces 51–55 (piece pages + buy.html cards)
-in the live format, touching nothing else. Do NOT run apply_stripe_links.py or
+in the live format, touching nothing else. Do NOT run apply_order_links.py or
 apply_mural_links.py in write mode: on today's site they strip the mountain
 collection-link note from 4 piece pages and revert the buy.html card price lines
 and alt text. Their --check modes are read-only and fine.
@@ -31,8 +31,8 @@ and alt text. Their --check modes are read-only and fine.
 What one run does (idempotent):
   * print masters: byte copies into gallery/print-masters/ (clean)
   * watermarked public previews: assets/NN-slug.jpg (website/og) + gallery/social/NN-slug.jpg
-    (Instagram + Stripe product image) via watermark_for_social.export_piece
-  * gallery/catalog.json + products.json rows (stripe placeholder until links exist)
+    (Instagram + order request product image) via watermark_for_social.export_piece
+  * gallery/catalog.json + products.json rows (order-request placeholder until links exist)
   * pieces/<slug>.html (final head/JSON-LD incl. #offer-mural, buy block, window-nav, related)
   * index.html: gallery cards + shop ItemList JSON-LD + "Shop NN" meta
   * buy.html: cards inside buy:start/buy:end + hero + meta/OG/Twitter count + shop ItemList
@@ -42,7 +42,7 @@ What one run does (idempotent):
   * RELATED "More windows like this" links both directions
   * sitemap.xml: new URLs, image entries (seo_image_sitemap), lastmod today on touched pages
   * grid thumbnails + srcset for new cards (build_grid_thumbs)
-Does NOT git commit/push and never touches Stripe.
+Does NOT git commit/push and never touches order request.
 """
 from __future__ import annotations
 
@@ -182,7 +182,7 @@ BUY_HERO = (
     "Fifty-five moonlit windows, printed for your wall — from Pena Palace above Sintra and "
     "Bellagio on Lake Como to the Grand Canyon’s South Rim, the Cliffs of Moher, and Bixby Creek "
     "Bridge on the Big Sur coast. Choose a 12×18 enhanced matte poster or the same print in a "
-    "black frame. Shipping is included, and each button opens secure Stripe checkout."
+    "black frame. Shipping is included, and each button opens secure the order request form."
 )
 # Tails of the hub / buy meta descriptions (place names searchers type).
 HUB_META_TAIL_OLD, HUB_META_TAIL_NEW = (
@@ -295,7 +295,7 @@ IG = '<a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnight
 PRICE_LINE = "$35 poster · $69 framed (12×18)"
 PRICE_LINE_MURAL = "$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)"
 PIECE_NOTE = ("Enhanced matte poster or black-framed print, 12×18 in. Shipping included. "
-              "Secure checkout by Stripe; your receipt arrives by email.")
+              "Secure checkout by order request; your receipt arrives by email.")
 MURAL_NOTE = ('<p class="note mural-note">Peel &amp; stick wall mural: 4×6 ft (48×72 in) removable wallpaper on '
               'peel-and-stick polyester. No paste; removes cleanly from most smooth painted walls. Each mural is '
               'printed to order and ships in 1–2 weeks, shipping included.</p>')
@@ -340,13 +340,13 @@ def titles() -> dict[str, str]:
 
 
 def is_live(u) -> bool:
-    return isinstance(u, str) and u.startswith("https://buy.stripe.com/")
+    return isinstance(u, str) and u.startswith("https://order-request/")
 
 
-def stripe_for(slug: str) -> dict:
+def order-request_for(slug: str) -> dict:
     for it in load_json(PRODUCTS_PATH):
         if it["slug"] == slug:
-            return it.get("stripe") or {}
+            return it.get("order-request") or {}
     return {}
 
 
@@ -479,14 +479,14 @@ def append_products(piece: dict) -> None:
             "series": "Night Windows",
             "photoNumber": piece["photoNumber"],
             "printful": {"posterUrl": None, "framedUrl": None, "status": "placeholder"},
-            "stripe": {"posterUrl": None, "framedUrl": None, "status": "placeholder"},
+            "order-request": {"posterUrl": None, "framedUrl": None, "status": "placeholder"},
             "asset": piece["asset"],
             "printSource": f"gallery/{piece['file']}",
         }
     )
     products.sort(key=lambda e: e.get("photoNumber", 0))
     dump_json(PRODUCTS_PATH, products)
-    print(f"  products: appended {piece['slug']} (stripe placeholder)")
+    print(f"  products: appended {piece['slug']} (order-request placeholder)")
 
 
 # ------------------------------- piece page -------------------------------
@@ -507,7 +507,7 @@ def meta_description(t: str, d: str) -> str:
 
 
 def buy_block(slug: str, ind: str = "        ") -> str:
-    st = stripe_for(slug)
+    st = order-request_for(slug)
     i2 = ind + "  "
     lines = [START, f'{ind}<section class="buy-box" id="buy">']
     if is_live(st.get("posterUrl")) and is_live(st.get("framedUrl")):
@@ -768,7 +768,7 @@ def update_index(meta: list[tuple[dict, bool]]) -> None:
 # ------------------------------- buy.html -------------------------------
 def buy_card(piece: dict, landscape: bool) -> str:
     s = piece["slug"]
-    st = stripe_for(s)
+    st = order-request_for(s)
     ind = "          "
     lines = [
         f'      <article class="card{" landscape" if landscape else ""}" id="{s}">',
@@ -951,7 +951,7 @@ INDEXNOW = Path("/workspace/promptframed-private/indexnow_ping.py")
 def save_urls() -> None:
     new = [page_url(s) for s in NEW_SLUGS]
     changed = set(CHANGED_URLS) | {f"{BASE_URL}/sitemap.xml"} | set(new)
-    if URLS_FILE.exists():  # a re-run (e.g. after Stripe links land) keeps today's earlier URLs
+    if URLS_FILE.exists():  # a re-run (e.g. after order request links land) keeps today's earlier URLs
         try:
             prev = load_json(URLS_FILE)
             if prev.get("date") == TODAY:
@@ -1046,12 +1046,12 @@ def verify() -> int:
             problems.append(f"{path.name}: TODO copy")
         if "print-masters" in t or re.search(r'gallery/[0-9][0-9]-[^"]*\.png', t):
             problems.append(f"{path.name}: references a clean master")
-        st = stripe_for(p["slug"])
+        st = order-request_for(p["slug"])
         live = all(is_live(st.get(k)) for k in ("posterUrl", "framedUrl", "muralUrl"))
         if live and skeleton(t) != skeleton(ref):
             problems.append(f"{path.name}: structure differs from {PREV_LAST}.html")
         if not live:
-            problems.append(f"{p['slug']}: Stripe poster/framed/mural links not live yet (buy block shows 'soon')")
+            problems.append(f"{p['slug']}: order request poster/framed/mural links not live yet (buy block shows 'soon')")
         for f in [ASSETS / p["asset"], GALLERY / "social" / p["asset"], ASSETS / "thumbs" / p["asset"]]:
             if not f.exists():
                 problems.append(f"missing public preview {f.relative_to(ROOT)}")
@@ -1123,7 +1123,7 @@ def main() -> int:
     print(f"  grid thumbs: built {made}; srcset added on {pages or 'none'}")
     print()
     verify()
-    print("\nNo git commit/push done. Stripe untouched.")
+    print("\nNo git commit/push done. order request untouched.")
     print("After commit + push, run: python3 scripts/publish_pieces_51_55.py --ping  (waits for deploy, then IndexNow)")
     return 0
 

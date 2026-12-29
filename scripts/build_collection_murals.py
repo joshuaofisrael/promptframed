@@ -2,8 +2,8 @@
 """Build peel-and-stick-wall-murals.html: a buyer-intent collection page for the $149
 4x6 ft (48x72 in) peel and stick wall mural, and wire internal links to it. Idempotent.
 
-Modelled on build_collection_mountain.py. Cards reuse the live Stripe links from products.json
-(stripe.muralUrl / posterUrl / framedUrl) and the card blurbs already on buy.html. Images are the
+Modelled on build_collection_mountain.py. Cards reuse the live order request links from products.json
+(order-request.muralUrl / posterUrl / framedUrl) and the card blurbs already on buy.html. Images are the
 public watermarked previews (assets/thumbs + assets), never .png masters or print-masters.
 Every product fact matches products.json, the piece pages' mural note, how-it-works.html,
 guide-print-sizes.html, terms.html and disclaimer.html.
@@ -113,7 +113,7 @@ FAQ = [
     ("Is there a smaller size?",
      "The mural comes in one size. For a smaller wall, every piece is also sold as a 12×18 in poster ($35) or the same print in a black frame ($69)."),
     ("How do I pay?",
-     "Every button opens secure Stripe checkout, and your receipt arrives by email."),
+     "Every button opens secure the order request form, and your receipt arrives by email."),
 ]
 
 def blurbs():
@@ -124,13 +124,13 @@ def blurbs():
     return out
 
 def is_live(st):
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://buy.stripe.com/")
+    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://order-request/")
                                               for k in ("muralUrl", "posterUrl", "framedUrl"))
 
 def card(it, alt, info):
     cls, w, blurb = info
-    s, t, st, a = it["slug"], html.escape(it["title"]), it["stripe"], it["asset"]
-    if not is_live(st):  # new drop before its Stripe links exist: same 'soon' note as buy.html
+    s, t, st, a = it["slug"], html.escape(it["title"]), it["order-request"], it["asset"]
+    if not is_live(st):  # new drop before its order request links exist: same 'soon' note as buy.html
         return f'''      <article class="{cls}" id="{s}">
         <a href="./pieces/{s}.html"><img src="./assets/thumbs/{a}" srcset="./assets/thumbs/{a} 600w, ./assets/{a} {w}w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 22rem" decoding="async" alt="{html.escape(alt)}, {t} peel and stick wall mural design" loading="lazy"></a>
         <div class="meta">
@@ -317,7 +317,7 @@ def edits():
         if new != old:
             out[rel] = new
 
-    # every piece page: one line right after the buy block (outside apply_stripe_links' regenerated region)
+    # every piece page: one line right after the buy block (outside apply_order-request_links' regenerated region)
     for p in sorted((ROOT / "pieces").glob("*.html")):
         src = p.read_text(encoding="utf-8")
         if MARK in src:
@@ -406,12 +406,12 @@ def main():
     assert len(set(SLUGS)) == N
     for s in SLUGS:
         it = items[s]
-        st = it["stripe"]
-        if st.get("status") == "live":  # placeholder rows (new drop, Stripe pending) render a 'soon' card
+        st = it["order-request"]
+        if st.get("status") == "live":  # placeholder rows (new drop, order request pending) render a 'soon' card
             for k in ("muralUrl", "posterUrl", "framedUrl"):
-                assert str(st.get(k, "")).startswith("https://buy.stripe.com/"), (s, k)
+                assert str(st.get(k, "")).startswith("https://order-request/"), (s, k)
         else:
-            print("note: Stripe not live yet, card shows 'opens for orders soon':", s)
+            print("note: order request not live yet, card shows 'opens for orders soon':", s)
         assert re.fullmatch(r"\d\d-[a-z0-9-]+\.jpg", it["asset"]), it["asset"]
         assert (ROOT / "assets" / it["asset"]).exists() and (ROOT / "assets" / "thumbs" / it["asset"]).exists(), it["asset"]
     bl = blurbs()

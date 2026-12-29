@@ -3,7 +3,7 @@
 (posters $35, framed prints $69, 4x6 ft peel and stick wall murals $149), and wire internal
 links to it. Idempotent. Modelled on build_collection_lakes.py.
 
-Cards reuse the live Stripe links from products.json and the card blurbs already on buy.html.
+Cards reuse the live order request links from products.json and the card blurbs already on buy.html.
 Images are the public watermarked previews (assets/thumbs + assets), never masters.
 
   python3 scripts/build_collection_coastal.py        # write page + wire links + sitemap/llms.txt
@@ -70,7 +70,7 @@ FAQ = [
     ("How long does delivery take?",
      "Every order is printed to order after checkout and shipped by post. Wall murals ship in 1–2 weeks."),
     ("How do I pay?",
-     "Every button opens secure Stripe checkout, and your receipt arrives by email."),
+     "Every button opens secure the order request form, and your receipt arrives by email."),
 ]
 
 def blurbs():
@@ -82,7 +82,7 @@ def blurbs():
 
 def card(it, alt, suffix, info):
     cls, w, blurb = info
-    s, t, st, a = it["slug"], html.escape(it["title"]), it["stripe"], it["asset"]
+    s, t, st, a = it["slug"], html.escape(it["title"]), it["order-request"], it["asset"]
     return f'''      <article class="{cls}" id="{s}">
         <a href="./pieces/{s}.html"><img src="./assets/thumbs/{a}" srcset="./assets/thumbs/{a} 600w, ./assets/{a} {w}w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 22rem" decoding="async" alt="{html.escape(alt)}, {t} {suffix}" loading="lazy"></a>
         <div class="meta">
@@ -282,9 +282,9 @@ def main():
     items = {p["slug"]: p for p in json.loads((ROOT / "products.json").read_text())}
     assert len(set(SLUGS)) == N
     for s in SLUGS:
-        st = items[s]["stripe"]; assert st["status"] == "live", s
+        st = items[s]["order-request"]; assert st["status"] == "live", s
         for k in ("muralUrl", "posterUrl", "framedUrl"):
-            assert str(st.get(k, "")).startswith("https://buy.stripe.com/"), (s, k)
+            assert str(st.get(k, "")).startswith("https://order-request/"), (s, k)
         a = items[s]["asset"]
         assert re.fullmatch(r"\d\d-[a-z0-9-]+\.jpg", a) and (ROOT / "assets" / a).exists() and (ROOT / "assets" / "thumbs" / a).exists(), a
     new_page = page(items, blurbs())

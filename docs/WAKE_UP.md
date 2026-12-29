@@ -67,7 +67,7 @@ Source of truth: `docs/PRINTFUL_SETUP.md`. Condensed click path:
 1. Sign in / create Printful with **joshofisrael@yahoo.com**; business **Joshua Israel Ventures LLC** (US tax/bank as owner).
 2. **Stores → Add store → Quick Stores** → name **Prompt Framed** → pick slug → upload logo → expect URL like `https://promptframed.printful.me/`.
 3. **My products → Add product**: poster + framed poster; upload Night Windows art (keep 2:3); set frame colours, copy, retail prices, mockups → **Publish**.
-4. **Billing → Quick Stores**: Stripe onboarding + W-9 as owner.
+4. **Billing → Quick Stores**: order request onboarding + W-9 as owner.
 5. Preview mobile + shipping; optional sample order before ads.
 6. Paste store + product URLs into the site buy buttons / `buy.html` and Instagram bio.
 
