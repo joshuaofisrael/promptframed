@@ -273,7 +273,9 @@ input, textarea {
   .hero { padding: 1.5rem 0 1rem; }
 }
 
-/* Stripe buy buttons */
+/* Order request */
+.order-box { margin-top: 1rem; scroll-margin-top: 12rem; }
+.order-box h2 { font-size: 1.25rem; margin: 0 0 0.45rem; }
 .price-line { margin: 0.6rem 0 0; font-weight: 560; letter-spacing: 0.01em; color: var(--accent); }
 .buy-box { margin-top: 1rem; }
 .buy-actions { margin-top: 0.6rem; }
@@ -319,6 +321,42 @@ figure.piece-hero img { width: 100%; height: auto; display: block; border-radius
 .compare-box h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .compare-box p { margin: 0; color: var(--muted); line-height: 1.55; }
 @media (max-width: 560px) { .next-reads-grid { grid-template-columns: 1fr; } }
+
+.blog-list { display: grid; gap: 1.15rem; margin: 1.2rem 0 2.4rem; }
+.blog-card {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: rgba(18, 24, 38, 0.92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+.blog-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  background: #0c1018;
+}
+.blog-card h2 { margin: 0 0 0.35rem; font-size: 1.35rem; }
+.blog-card h2 a { color: var(--ink); text-decoration: none; }
+.blog-card p { margin: 0.25rem 0 0; color: var(--muted); }
+.blog-meta { color: var(--dim); font-size: 0.92rem; }
+.blog-hero { margin: 1rem 0 1.2rem; }
+.blog-hero img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.story-note {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(18, 24, 38, 0.75);
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .blog-card { grid-template-columns: 5.5rem 1fr; }
+}
 
 /* cats:start (scripts/build_categories.py) */
 .nav { align-items: center; }

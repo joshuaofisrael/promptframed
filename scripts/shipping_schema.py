@@ -2,7 +2,7 @@
 """Shared OfferShippingDetails JSON-LD for every Offer on moonlitwindows.com.
 
 Sources (2026-10-19):
-- Countries: Stripe Payment Link shipping_address_collection.allowed_countries (docs/STRIPE_SITE_CHECKOUT.md).
+- Countries: order request Payment Link shipping_address_collection.allowed_countries (docs/ORDER_REQUEST.md).
 - Handling: Joshua places each order with Printseekers within 1-2 business days (MURAL_FULFILLMENT.md),
   then Printseekers production: posters/framed 2-5 business days, wallpaper 2-4 (printseekers.com/faq).
   Murals are stretched to 3-10 days to match terms.html ("murals usually ship within 1-2 weeks").

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Write Stripe Payment Link buy buttons into buy.html and every piece page.
+"""Write order request Payment Link buy buttons into buy.html and every piece page.
 
-Source of truth: products.json -> stripe.posterUrl / stripe.framedUrl.
+Source of truth: products.json -> order-request.posterUrl / order-request.framedUrl.
 
-  python3 scripts/apply_stripe_links.py          # rewrite buy.html + pieces/*.html
-  python3 scripts/apply_stripe_links.py --check  # exit 1 if any piece lacks live links
+  python3 scripts/apply_order_links.py          # rewrite buy.html + pieces/*.html
+  python3 scripts/apply_order_links.py --check  # exit 1 if any piece lacks live links
 
 Idempotent. Content between <!-- buy:start --> and <!-- buy:end --> markers is
 regenerated on every run; the first run converts the older placeholder blocks.
 Pieces whose links are still null get a quiet "coming soon" block instead of
-dead buttons. Does NOT touch images, print masters, git, or Stripe.
+dead buttons. Does NOT touch images, print masters, git, or order request.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ START, END = "<!-- buy:start -->", "<!-- buy:end -->"
 
 
 def is_live(url) -> bool:
-    return isinstance(url, str) and url.startswith("https://buy.stripe.com/")
+    return isinstance(url, str) and url.startswith("https://order-request/")
 
 
 def load():
@@ -45,7 +45,7 @@ def piece_desc(slug: str) -> str:
 
 
 def buttons(item, indent: str) -> str:
-    s = item.get("stripe") or {}
+    s = item.get("order-request") or {}
     slug = item["slug"]
     if is_live(s.get("posterUrl")) and is_live(s.get("framedUrl")):
         return (
@@ -59,7 +59,7 @@ def buttons(item, indent: str) -> str:
 
 
 # ---------- piece pages ----------
-PIECE_NOTE = "Enhanced matte poster or black-framed print, 12×18 in. Shipping included. Secure checkout by Stripe; your receipt arrives by email."
+PIECE_NOTE = "Enhanced matte poster or black-framed print, 12×18 in. Shipping included. Secure checkout by order request; your receipt arrives by email."
 
 
 def piece_block(item) -> str:
@@ -154,10 +154,10 @@ def update_buy(items) -> None:
 
 def main() -> int:
     items = load()
-    missing = [i["slug"] for i in items if not (is_live((i.get("stripe") or {}).get("posterUrl")) and is_live((i.get("stripe") or {}).get("framedUrl")))]
+    missing = [i["slug"] for i in items if not (is_live((i.get("order-request") or {}).get("posterUrl")) and is_live((i.get("order-request") or {}).get("framedUrl")))]
     if "--check" in sys.argv:
         for s in missing:
-            print(f"missing live Stripe links: {s}")
+            print(f"missing live order request links: {s}")
         print(f"{len(items) - len(missing)}/{len(items)} pieces live")
         return 1 if missing else 0
     ok = sum(update_piece(i) for i in items)

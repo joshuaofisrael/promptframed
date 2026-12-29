@@ -14,7 +14,7 @@ Important limitation: Quick Stores is currently US-seller/US-shipping only, uses
 1. Create/sign in to Printful with **`joshofisrael@yahoo.com`** as the owner email. Use the legal business name **Joshua Israel Ventures LLC** and the correct US tax/bank details; do not use a developer's personal account.
 2. Confirm Quick Store eligibility (US tax residence and US delivery addresses). In Printful Dashboard, open **Stores → Add store → Quick Stores**, name it Prompt Framed, choose an available slug, and upload the Prompt Framed logo. The resulting URL will be similar to `https://promptframed.printful.me/`.
 3. Open **My products → Add product/Product Push Generator**. Add the poster and framed-poster products below, upload each artwork, keep the artwork's 2:3 portrait crop, select frame colours, write the listing copy, set retail prices, choose mockups, and **Publish**.
-4. In **Billing → Quick Stores**, complete Stripe onboarding as the owner (identity, bank, business and tax information). Submit the requested W-9 promptly; Printful says payouts are monthly once the balance reaches $25 and warns that missing tax information can trigger backup withholding.
+4. In **Billing → Quick Stores**, complete order request onboarding as the owner (identity, bank, business and tax information). Submit the requested W-9 promptly; Printful says payouts are monthly once the balance reaches $25 and warns that missing tax information can trigger backup withholding.
 5. Check product previews, shipping at checkout, mobile layout, confirmation email, and one sample order before advertising. Quick Stores applies Printful's standard shipping rate at checkout; free shipping is not available.
 6. Copy the store URL and each published product URL into the static gallery's buy page. Instagram can link to that buy page (or directly to a product page) from the bio/post link.
 
@@ -57,7 +57,7 @@ For the static integration, request only:
 - The GitHub repository/page URL and the desired button labels, if someone is updating the gallery.
 - Confirmation of the shipping countries and retail prices.
 
-**No API key is needed** for Quick Stores. Never put a Printful private token, Stripe secret, or bank/tax information in GitHub Pages or send it in chat. If Joshua later wants a custom checkout/API integration, he would create a scoped Printful Developers private token, Printful store ID, and a payment provider account; those must be held by a server-side function/secret manager, not static HTML. Gelato/Prodigi API keys are similarly unnecessary for the recommended launch and must never be exposed client-side.
+**No API key is needed** for Quick Stores. Never put a Printful private token, order request secret, or bank/tax information in GitHub Pages or send it in chat. If Joshua later wants a custom checkout/API integration, he would create a scoped Printful Developers private token, Printful store ID, and a payment provider account; those must be held by a server-side function/secret manager, not static HTML. Gelato/Prodigi API keys are similarly unnecessary for the recommended launch and must never be exposed client-side.
 
 ## 6. Pricing note
 
@@ -70,7 +70,7 @@ Reasonable test retail (Joshua's decision, not Printful's quoted recommendation)
 - 20×30 framed: **$129–$159 + shipping**
 - 24×36 framed: **$179–$229 + shipping**
 
-These leave room for the listed production cost and Stripe/payment fees while positioning the work as art rather than commodity posters. Recheck the live dashboard cost, shipping, taxes, and sample quality before fixing retail prices.
+These leave room for the listed production cost and order request/payment fees while positioning the work as art rather than commodity posters. Recheck the live dashboard cost, shipping, taxes, and sample quality before fixing retail prices.
 
 ## Sources checked
 

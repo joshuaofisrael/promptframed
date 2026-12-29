@@ -1,8 +1,8 @@
-# Create Stripe checkout for a new Night Windows piece
+# Create the order request form for a new Night Windows piece
 
-Run for each new `slug`. Uses the **Stripe MCP connector** (`user-Stripe`: `stripe_api_read` /
-`stripe_api_write`), `stripe_context=acct_1U7tYaK3OWN3aipg`, `livemode=true`. The same parameters
-work with the Stripe CLI or Dashboard. No server needed.
+Run for each new `slug`. Uses the **order request MCP connector** (`user-order request`: `order-request_api_read` /
+`order-request_api_write`), `order-request_context=acct_1U7tYaK3OWN3aipg`, `livemode=true`. The same parameters
+work with the order request CLI or Dashboard. No server needed.
 
 Replace `<slug>`, `<Title>`, `<NN>` below. Do both the poster and framed variants.
 
@@ -48,15 +48,15 @@ The response's `default_price` is the Price ID for step 2.
 }
 ```
 
-Keep the response's `id` (`plink_...`) and `url` (`https://buy.stripe.com/...`).
+Keep the response's `id` (`plink_...`) and `url` (`https://order-request/...`).
 
 ## 3. Save + publish
 
 In `products.json` for the slug:
 
 ```json
-"stripe": {
-  "posterUrl": "https://buy.stripe.com/...", "framedUrl": "https://buy.stripe.com/...",
+"order-request": {
+  "posterUrl": "https://order-request/...", "framedUrl": "https://order-request/...",
   "status": "live", "posterPrice": 3500, "framedPrice": 6900, "currency": "usd", "size": "12x18",
   "posterProductId": "prod_...", "posterPriceId": "price_...", "posterPaymentLinkId": "plink_...",
   "framedProductId": "prod_...", "framedPriceId": "price_...", "framedPaymentLinkId": "plink_..."
@@ -66,9 +66,9 @@ In `products.json` for the slug:
 Then:
 
 ```bash
-python3 scripts/apply_stripe_links.py          # writes buttons into buy.html + pieces/*.html
-python3 scripts/apply_stripe_links.py --check  # all pieces live?
-git add products.json buy.html pieces/ && git commit -m "Stripe links for <slug>" && git push origin main
+python3 scripts/apply_order_links.py          # writes buttons into buy.html + pieces/*.html
+python3 scripts/apply_order_links.py --check  # all pieces live?
+git add products.json buy.html pieces/ && git commit -m "order request links for <slug>" && git push origin main
 ```
 
 If a write returns a human-confirmation approval URL, stop and have Joshua approve it before retrying

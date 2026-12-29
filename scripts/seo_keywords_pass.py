@@ -27,12 +27,12 @@ def rep(f,pairs):
     open(f,"w").write(s)
 rep("index.html",[("Night Windows Art Posters &amp; Framed Prints for Sale | Moonlit Windows","Moonlit Wall Art Posters &amp; Framed Prints for Sale | Moonlit Windows"),
  ("Night Windows Art Posters & Framed Prints for Sale | Moonlit Windows","Moonlit Wall Art Posters & Framed Prints for Sale | Moonlit Windows"),
- ("Shop 50 moonlit landscape art prints: 12×18 posters $35, framed prints $69, shipping included. Night Windows by Night Shade Art, secure Stripe checkout.",
-  "Shop 50 moonlit night landscape wall art prints: 12×18 moon posters $35, framed wall art $69, shipping included. Home decor art prints with secure Stripe checkout."),
+ ("Shop 50 moonlit landscape art prints: 12×18 posters $35, framed prints $69, shipping included. Night Windows by Night Shade Art, secure the order request form.",
+  "Shop 50 moonlit night landscape wall art prints: 12×18 moon posters $35, framed wall art $69, shipping included. Home decor art prints with secure the order request form."),
  ("Art posters and framed prints for sale:","Moonlit wall art posters and framed prints for sale:")])
 rep("buy.html",[("Shop Posters &amp; Framed Prints: 50 Night Windows Art Prints | Moonlit Windows","Shop Wall Art Posters &amp; Framed Prints | Moonlit Windows"),
  ("Shop Posters & Framed Prints: 50 Night Windows Art Prints | Moonlit Windows","Shop Wall Art Posters & Framed Prints | Moonlit Windows"),
- ("Shop Night Windows art posters ($35) and framed prints ($69), 12×18, shipping included. 50 moonlit landscapes incl. Meteora, Mount Fuji, Isle of Skye. Stripe checkout.",
+ ("Shop Night Windows art posters ($35) and framed prints ($69), 12×18, shipping included. 50 moonlit landscapes incl. Meteora, Mount Fuji, Isle of Skye. the order request form.",
   "Shop moon posters and framed wall art: 50 night landscape art prints, 12×18 poster $35 or framed print $69, shipping included. Meteora, Mount Fuji, Isle of Skye posters."),
  ("Night Windows art posters and framed prints for sale:","Night landscape wall art posters and framed art prints for sale:")])
 rep("night-windows.html",[("Night Windows Moonlit Landscape Posters &amp; Framed Prints | Moonlit Windows","Night Windows Moon Posters &amp; Framed Wall Art Prints | Moonlit Windows"),

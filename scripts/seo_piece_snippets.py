@@ -50,8 +50,8 @@ def main() -> int:
     products = json.loads((ROOT / "products.json").read_text(encoding="utf-8"))
     changed, skipped = [], []
     for p in products:
-        st = p.get("stripe") or {}
-        live = all(str(st.get(k) or "").startswith("https://buy.stripe.com/") for k in ("posterUrl", "framedUrl", "muralUrl"))
+        st = p.get("order-request") or {}
+        live = all(str(st.get(k) or "").startswith("https://order-request/") for k in ("posterUrl", "framedUrl", "muralUrl"))
         f = ROOT / "pieces" / f"{p['slug']}.html"
         if not live or not f.exists():
             skipped.append(p["slug"]); continue

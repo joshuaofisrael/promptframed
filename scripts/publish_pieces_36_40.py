@@ -16,7 +16,7 @@ New piece pages ship with GA4 + Product/Offer/ImageObject/BreadcrumbList JSON-LD
 (same shape as the 2 Oct SEO pass). Also refreshes the night-windows.html hub
 (forty pieces), the buy.html hero copy, piece-35 next link, and "More windows
 like this" related-piece cross-links (SEO, 5 Oct 2026).
-Buy blocks are filled from products.json by scripts/apply_stripe_links.py.
+Buy blocks are filled from products.json by scripts/apply_order_links.py.
 Does NOT git commit or push, and never watermarks gallery/*.png or print masters.
 """
 from __future__ import annotations
@@ -338,7 +338,7 @@ def append_products(piece: dict) -> None:
                 "framedUrl": None,
                 "status": "placeholder",
             },
-            "stripe": {
+            "order-request": {
                 "posterUrl": None,
                 "framedUrl": None,
                 "status": "placeholder",
@@ -499,7 +499,7 @@ def piece_html(piece: dict, width: int, height: int) -> str:
 def write_piece_page(piece: dict, width: int, height: int) -> None:
     path = PIECES / f"{piece['slug']}.html"
     if path.exists() and "<!-- buy:start -->" in path.read_text(encoding="utf-8"):
-        # Already converted by apply_stripe_links.py; don't clobber live buy buttons.
+        # Already converted by apply_order_links.py; don't clobber live buy buttons.
         print(f"  piece page: keep existing {path.relative_to(ROOT)} (buy block applied)")
         return
     path.write_text(piece_html(piece, width, height), encoding="utf-8")
@@ -571,7 +571,7 @@ def buy_card(piece: dict, orientation: str) -> str:
 
 
 def update_buy(pieces_meta: list[tuple[dict, str]]) -> None:
-    """Add placeholder cards inside the buy:start/buy:end grid (apply_stripe_links.py
+    """Add placeholder cards inside the buy:start/buy:end grid (apply_order_links.py
     regenerates the whole grid from products.json afterwards) + refresh hero copy."""
     html = BUY_PATH.read_text(encoding="utf-8")
     if pieces_meta[0][0]["slug"] not in html:
@@ -586,7 +586,7 @@ def update_buy(pieces_meta: list[tuple[dict, str]]) -> None:
         r'<meta name="description" content="Buy Night Windows moonlit landscape prints[^"]*">',
         '<meta name="description" content="Buy Night Windows moonlit landscape prints — forty windows including '
         'Chefchaouen, Plitvice Lakes, Neuschwanstein, Angkor Wat, and the Faroe Islands. $35 poster or $69 framed, '
-        '12×18, shipping included. Stripe checkout.">',
+        '12×18, shipping included. the order request form.">',
         html,
         count=1,
     )
@@ -596,7 +596,7 @@ def update_buy(pieces_meta: list[tuple[dict, str]]) -> None:
         + "Forty moonlit windows, printed for your wall — from Chefchaouen’s blue stairways and the "
         "falls of Plitvice to Neuschwanstein, Angkor Wat, and the sea cliffs of the Faroe Islands. "
         "Choose a 12×18 enhanced matte poster or the same print in a black frame. Shipping is included, "
-        "and each button opens secure Stripe checkout."
+        "and each button opens secure the order request form."
         + m.group(2),
         html,
         count=1,
@@ -732,7 +732,7 @@ def update_series_hub() -> None:
     <p>Castles and old towns: <a href="./pieces/neuschwanstein-castle-moon.html">Neuschwanstein</a>, <a href="./pieces/mont-saint-michel-moon.html">Mont Saint-Michel</a>, <a href="./pieces/hallstatt-lake-moon.html">Hallstatt</a>, <a href="./pieces/chefchaouen-blue-moon.html">Chefchaouen</a>, and <a href="./pieces/moroccan-kasbah-night.html">a Moroccan kasbah</a>.</p>
     <p>Temples by moonlight: <a href="./pieces/angkor-wat-moon.html">Angkor Wat</a>, <a href="./pieces/bagan-temples-night.html">Bagan</a>, <a href="./pieces/bali-jungle-temple.html">a Bali jungle temple</a>, <a href="./pieces/japanese-temple-pond.html">a Japanese temple pond</a>, and <a href="./pieces/petra-treasury-night.html">Petra’s Treasury</a>.</p>
     <p>Waterfalls, lakes and wild coasts: <a href="./pieces/plitvice-lakes-moon.html">Plitvice Lakes</a>, <a href="./pieces/faroe-gasadalur-moon.html">Gásadalur in the Faroes</a>, <a href="./pieces/iceland-black-sand-moon.html">Iceland’s black sand</a>, <a href="./pieces/banff-lake-louise-moon.html">Lake Louise</a>, and <a href="./pieces/moonlit-waterfall.html">a moonlit waterfall</a>.</p>
-    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. Stripe checkout is live for poster and framed prints.</p>
+    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. the order request form is live for poster and framed prints.</p>
     <p><a class="btn secondary" href="./guide-print-sizes.html">Print size guide</a> · <a class="btn secondary" href="./#gallery">Full gallery</a></p>
   </div>
   <footer class="site-footer">
@@ -785,8 +785,8 @@ def main() -> None:
     update_piece35_next()
     update_related_backlinks()
     update_series_hub()
-    print("\nDone. Next: python3 scripts/watermark_for_social.py, push, Stripe links,")
-    print("then python3 scripts/apply_stripe_links.py && --check.")
+    print("\nDone. Next: python3 scripts/watermark_for_social.py, push, order request links,")
+    print("then python3 scripts/apply_order_links.py && --check.")
 
 
 if __name__ == "__main__":

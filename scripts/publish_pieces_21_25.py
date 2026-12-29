@@ -306,7 +306,7 @@ def append_products(piece: dict) -> None:
                 "framedUrl": None,
                 "status": "placeholder",
             },
-            "stripe": {
+            "order-request": {
                 "posterUrl": None,
                 "framedUrl": None,
                 "status": "placeholder",
@@ -412,7 +412,7 @@ def buy_card(piece: dict, orientation: str) -> str:
         <img src="./assets/{piece['asset']}" alt="{piece['title']}" />
         <div class="meta">
           <h2>{piece['title']}</h2>
-          <p>Poster &amp; framed options — Stripe checkout pending connect approval.</p>
+          <p>Poster &amp; framed options — the order request form pending connect approval.</p>
           <a class="btn secondary" href="./pieces/{piece['slug']}.html">View piece</a>
         </div>
       </article>"""
@@ -554,7 +554,7 @@ def update_series_hub() -> None:
 {items}
     </ol>
     <p>New this drop: <a href="./pieces/cappadocia-fairy-chimneys.html">Cappadocia Fairy Chimneys</a>, <a href="./pieces/santorini-caldera-moon.html">Santorini Caldera Moon</a>, <a href="./pieces/tuscany-cypress-hills.html">Tuscany Cypress Hills</a>, <a href="./pieces/machu-picchu-mist.html">Machu Picchu Mist</a>, and <a href="./pieces/ha-long-bay-moon.html">Ha Long Bay Moon</a>.</p>
-    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. Stripe checkout is live for poster and framed prints.</p>
+    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. the order request form is live for poster and framed prints.</p>
     <p><a class="btn secondary" href="./guide-print-sizes.html">Print size guide</a> · <a class="btn secondary" href="./#gallery">Full gallery</a></p>
   </div>
   <footer class="site-footer">
@@ -592,7 +592,7 @@ def main() -> None:
     update_piece20_next()
     update_series_hub()
     print("\nDone. Review diffs, then commit + push when ready.")
-    print("Buy CTAs remain buy.html#slug (Stripe/Printful urls stay null/placeholder).")
+    print("Buy CTAs remain buy.html#slug (order request/Printful urls stay null/placeholder).")
 
 
 if __name__ == "__main__":

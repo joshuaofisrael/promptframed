@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Add the Peel & Stick Wall Mural ($149, 48x72 in) buy option to piece pages + buy.html.
 
-Gated on products.json stripe.muralUrl (https://buy.stripe.com/...). Idempotent; safe to
-re-run after apply_stripe_links.py (which regenerates the buy blocks and drops the mural button).
+Gated on products.json order-request.muralUrl (https://order-request/...). Idempotent; safe to
+re-run after apply_order_links.py (which regenerates the buy blocks and drops the mural button).
 Does not touch poster/framed links. Mural print files live privately, never in this repo.
 
   python3 scripts/apply_mural_links.py          # apply
@@ -12,7 +12,7 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 items = json.loads((ROOT / "products.json").read_text())
-live = lambda u: isinstance(u, str) and u.startswith("https://buy.stripe.com/")
+live = lambda u: isinstance(u, str) and u.startswith("https://order-request/")
 LABEL = "Peel &amp; Stick Wall Mural · $149"
 PL_OLD = "$35 poster · $69 framed (12×18)"
 PL_NEW = "$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)"
@@ -52,7 +52,7 @@ def fix_ld(src, slug, title):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', f, src, flags=re.S)
 
 def piece(it):
-    p = ROOT / "pieces" / f"{it['slug']}.html"; src = p.read_text(); url = it["stripe"]["muralUrl"]; t = it["title"]
+    p = ROOT / "pieces" / f"{it['slug']}.html"; src = p.read_text(); url = it["order-request"]["muralUrl"]; t = it["title"]
     src = add_button(src, it["slug"], url)
     if PL_NEW not in src: src = src.replace(PL_OLD, PL_NEW)
     if "mural-note" not in src:
@@ -64,17 +64,17 @@ def piece(it):
     p.write_text(src)
 
 def has_btn(it):
-    return f'data-sku="mural" href="{it["stripe"]["muralUrl"]}"' in (ROOT / "pieces" / f"{it['slug']}.html").read_text()
+    return f'data-sku="mural" href="{it["order-request"]["muralUrl"]}"' in (ROOT / "pieces" / f"{it['slug']}.html").read_text()
 
 def main():
-    w = [i for i in items if live((i.get("stripe") or {}).get("muralUrl"))]
+    w = [i for i in items if live((i.get("order-request") or {}).get("muralUrl"))]
     if "--check" in sys.argv:
         b = (ROOT / "buy.html").read_text()
         ok = sum(1 for i in w if has_btn(i) and f'data-buy="{i["slug"]}" data-sku="mural"' in b)
         print(f"{len(w)}/{len(items)} pieces have live mural links; {ok} wired on piece page + buy.html"); return 0 if ok == len(items) else 1
     for it in w: piece(it)
     b = ROOT / "buy.html"; s = b.read_text()
-    for it in w: s = add_button(s, it["slug"], it["stripe"]["muralUrl"])
+    for it in w: s = add_button(s, it["slug"], it["order-request"]["muralUrl"])
     if PL_NEW not in s: s = s.replace(PL_OLD, PL_NEW)
     s = s.replace("Shop Wall Art Posters &amp; Framed Prints | Moonlit Windows", "Shop Wall Art Posters, Framed Prints &amp; Peel and Stick Wall Murals | Moonlit Windows")
     s = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")((?:(?!mural)[^"])*?)(" />)',

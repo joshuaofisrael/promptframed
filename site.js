@@ -28,8 +28,6 @@
     });
   }
 
-  // Deep links such as buy.html#moonlit-alpine-meadow: highlight the piece and
-  // bring its buy buttons into view once images have laid out.
   function focusHashTarget() {
     var id = decodeURIComponent((window.location.hash || "").slice(1));
     if (!id) return;
@@ -41,36 +39,6 @@
   }
   window.addEventListener("hashchange", focusHashTarget);
   window.addEventListener("load", focusHashTarget);
-
-  // Buy buttons are plain <a href> links to Stripe Payment Links, written into
-  // the HTML by scripts/apply_stripe_links.py. products.json is only used here
-  // to keep them in sync if a link is replaced before the pages are regenerated.
-  var src = document.body.getAttribute("data-products");
-  if (!src || !window.fetch) return;
-  fetch(src)
-    .then(function (response) { return response.json(); })
-    .then(function (list) {
-      var bySlug = {};
-      (Array.isArray(list) ? list : []).forEach(function (item) { bySlug[item.slug] = item; });
-      document.querySelectorAll("[data-buy]").forEach(function (el) {
-        var item = bySlug[el.getAttribute("data-buy")];
-        if (!item) return;
-        var url = shopUrlFor(item, el.getAttribute("data-sku"));
-        if (isShopUrl(url)) el.href = url;
-      });
-    })
-    .catch(function () {});
-
-  function shopUrlFor(item, sku) {
-    var stripe = item.stripe || {};
-    if (sku === "framed") return stripe.framedUrl || null;
-    if (sku === "mural") return stripe.muralUrl || null;
-    return stripe.posterUrl || null;
-  }
-
-  function isShopUrl(url) {
-    return typeof url === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url.trim());
-  }
 
   function copyFallback(text) {
     var area = document.createElement("textarea");

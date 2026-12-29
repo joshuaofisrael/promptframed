@@ -5,7 +5,7 @@
 - terms.html, privacy.html, disclaimer.html (WebPage + BreadcrumbList JSON-LD), sitemap + llms.txt entries.
 - JSON-LD: Organization/publisher/seller = Joshua Israel Ventures LLC; Moonlit Windows = Brand.
 - about.html: 'Moonlit Windows is a brand of Joshua Israel Ventures LLC.'
-- site.js: mural buttons keep their mural Stripe link when products.json loads (was falling back to poster).
+- site.js: mural buttons keep their mural order request link when products.json loads (was falling back to poster).
 """
 import glob, json, re, sys
 from pathlib import Path
@@ -104,10 +104,10 @@ TERMS = dict(
           f"{LLC} (“we”, “us”)."),
     body=[
         section("1. Orders and payment",
-                "Orders are placed through Stripe Checkout, which opens when you press a buy button. Stripe processes your payment; we never see or store your full card number.",
-                "Your order is accepted when payment is completed and Stripe emails you a receipt. If we cannot produce an item, or a price was shown in error, we will contact you and refund the order in full."),
+                "Orders are placed through the order request form, which opens when you press a buy button. order request processes your payment; we never see or store your full card number.",
+                "Your order is accepted when payment is completed and order request emails you a receipt. If we cannot produce an item, or a price was shown in error, we will contact you and refund the order in full."),
         section("2. Prices and currency",
-                "Prices on this site are in US dollars (USD) and include shipping as stated on each product. Stripe may show and charge the price in your local currency based on your location; the amount and currency shown at checkout are what you pay. Your bank or card issuer may add its own fees.",
+                "Prices on this site are in US dollars (USD) and include shipping as stated on each product. order request may show and charge the price in your local currency based on your location; the amount and currency shown at checkout are what you pay. Your bank or card issuer may add its own fees.",
                 "Orders shipped outside the United States may be subject to import duties or taxes charged by the destination country. These are the buyer’s responsibility."),
         section("3. Made to order, printing and shipping",
                 "Every poster, framed print and wall mural is made to order after you buy. Items are printed and shipped by third-party print partners, and delivered by postal or courier services.",
@@ -140,12 +140,12 @@ PRIVACY = dict(
     slug="privacy.html", crumb="Privacy",
     title="Privacy Policy | Moonlit Windows",
     h1="Privacy Policy",
-    desc=f"How {LLC}, which owns the Moonlit Windows brand, handles personal data: Stripe checkout, order fulfilment by print partners, Google Analytics and email.",
+    desc=f"How {LLC}, which owns the Moonlit Windows brand, handles personal data: the order request form, order fulfilment by print partners, Google Analytics and email.",
     lead=(f"{LLC} is the data controller for moonlitwindows.com. Moonlit Windows is a brand of {LLC}. This policy explains what personal data "
           f"is collected when you visit or buy, why, and who it is shared with. Contact: {MAIL}."),
     body=[
         section("What we collect and why",
-                ul("<strong>Purchases (Stripe).</strong> Checkout happens on Stripe. Stripe collects your payment details, email address, name and billing and shipping address to take payment and send your receipt. We receive the order details (name, email, shipping address, items and amount) but not your full card number. Stripe handles payment data under its own <a href=\"https://stripe.com/privacy\" rel=\"noopener\">privacy policy</a>.",
+                ul("<strong>Purchases (order request).</strong> Checkout happens on order request. order request collects your payment details, email address, name and billing and shipping address to take payment and send your receipt. We receive the order details (name, email, shipping address, items and amount) but not your full card number. order request handles payment data under its own <a href=\"https://formsubmit.co\" rel=\"noopener\">privacy policy</a>.",
                    "<strong>Fulfilment.</strong> To make and deliver your order, we share your name, shipping address and order contents (and, where a carrier needs it, your email or phone number) with our third-party print partner and the delivery carrier.",
                    "<strong>Promo codes.</strong> If you enter a promo code at checkout, it is recorded with your order. This is how a referring creator’s commission is calculated.",
                    "<strong>Analytics (Google Analytics).</strong> Our pages load Google Analytics 4, which uses cookies to measure visits: pages viewed, approximate location, device and browser, and the site that referred you. We use this to understand which pages are useful. You can block it with your browser settings or the <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\">Google Analytics opt-out add-on</a>. See <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google’s privacy policy</a>.",
@@ -162,7 +162,7 @@ PRIVACY = dict(
         section("How long we keep it",
                 "Order records are kept for as long as needed to fulfil the order and to meet tax, accounting and legal obligations. Emails are kept for as long as needed to handle your request. Google Analytics data is kept according to the retention settings of our Analytics account."),
         section("International transfers",
-                "Our service providers, including Stripe, Google, Cloudflare, GitHub and our print partners, may process data in the United States and other countries."),
+                "Our service providers, including order request, Google, Cloudflare, GitHub and our print partners, may process data in the United States and other countries."),
         section("Your rights",
                 f"Depending on where you live (for example under the GDPR in the EU or UK, or California law), you may have the right to access, correct, delete or receive a copy of your personal data, to object to or restrict its use, and to complain to a data protection authority. To make a request, email {MAIL}."),
         section("Children",
@@ -190,7 +190,7 @@ DISCLAIMER = dict(
         section("General information only",
                 "Our size guide, room suggestions and other content are general information to help you choose wall art. They are not professional interior design or other professional advice, and using this site does not create a professional relationship of any kind."),
         section("Third-party services and links",
-                "Checkout is provided by Stripe, and some links lead to Instagram and other third-party sites. We are not responsible for the content or practices of those sites."),
+                "Checkout is provided by order request, and some links lead to Instagram and other third-party sites. We are not responsible for the content or practices of those sites."),
         section("Creator promo codes",
                 "Some creators share Moonlit Windows promo codes. When someone orders with a creator’s code, that creator may earn a commission on the sale. Creators who post about us are expected to disclose this relationship."),
         section("Contact",
@@ -290,10 +290,10 @@ def main():
         write("styles.css", css.rstrip("\n") + "\n" + CSS)
 
     js = (ROOT / "site.js").read_text(encoding="utf-8")
-    old = 'return sku === "framed" ? stripe.framedUrl || null : stripe.posterUrl || null;'
-    new = ('if (sku === "framed") return stripe.framedUrl || null;\n'
-           '    if (sku === "mural") return stripe.muralUrl || null;\n'
-           '    return stripe.posterUrl || null;')
+    old = 'return sku === "framed" ? order-request.framedUrl || null : order-request.posterUrl || null;'
+    new = ('if (sku === "framed") return order-request.framedUrl || null;\n'
+           '    if (sku === "mural") return order-request.muralUrl || null;\n'
+           '    return order-request.posterUrl || null;')
     if old in js:
         write("site.js", js.replace(old, new))
 
@@ -302,8 +302,8 @@ def main():
                      "Moonlit Windows is a brand, not a separate company: the shop is owned and operated by Joshua Israel Ventures LLC, which handles every order. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Joshua Israel Ventures LLC.")
     if "## Legal" not in n:
         n = n.rstrip("\n") + ("\n\n## Legal\n\n"
-             f"- [Terms of Use and Sale]({SITE}/terms.html): Orders are contracts with Joshua Israel Ventures LLC; Stripe checkout, made-to-order printing, USD pricing, damaged or misprinted items, Florida law\n"
-             f"- [Privacy Policy]({SITE}/privacy.html): What is collected (Stripe checkout, fulfilment, Google Analytics, email) and how to make a privacy request\n"
+             f"- [Terms of Use and Sale]({SITE}/terms.html): Orders are contracts with Joshua Israel Ventures LLC; the order request form, made-to-order printing, USD pricing, damaged or misprinted items, Florida law\n"
+             f"- [Privacy Policy]({SITE}/privacy.html): What is collected (the order request form, fulfilment, Google Analytics, email) and how to make a privacy request\n"
              f"- [Disclaimer]({SITE}/disclaimer.html): Colour and screen accuracy, watermarked previews, creator promo code commissions\n")
     write("llms.txt", n)
 

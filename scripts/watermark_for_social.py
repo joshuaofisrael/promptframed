@@ -9,7 +9,7 @@ with a watermark):
   gallery/night-windows-contact-sheet.png   clean contact-sheet source (local)
 
 Public previews (watermarked):
-  gallery/social/*.jpg           Instagram / Stripe product image
+  gallery/social/*.jpg           Instagram / order request product image
   assets/[0-9][0-9]-*.jpg        website, piece pages, og/twitter
   assets/night-windows-contact-sheet.jpg
 

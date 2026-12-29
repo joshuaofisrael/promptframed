@@ -1,6 +1,6 @@
 # Gallery files
 
-`catalog.json` and `social/*.jpg` are public. `social/*.jpg` is watermarked and is the image Stripe should fetch.
+`catalog.json` and `social/*.jpg` are public. `social/*.jpg` is watermarked and is the image order request should fetch.
 
 These stay on the fulfillment machine and are gitignored, so GitHub Pages does not serve them:
 

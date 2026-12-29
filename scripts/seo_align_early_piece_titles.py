@@ -11,7 +11,7 @@ and the Product JSON-LD description matches the meta description.
 
 This rewrites only <title>, <meta name="description"> and the Product
 "description" in JSON-LD. og:/twitter: tags stay as they are (11+ keep the
-mood line there too). Idempotent; no git, no images, no Stripe.
+mood line there too). Idempotent; no git, no images, no order request.
 
   python3 scripts/seo_align_early_piece_titles.py           # apply
   python3 scripts/seo_align_early_piece_titles.py --dry-run # show what would change
