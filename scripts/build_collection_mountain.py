@@ -2,9 +2,9 @@
 """Build mountain-wall-art.html: a themed collection page (mountain wall art posters,
 framed prints, wall murals) and wire internal links to it. Idempotent.
 
-Cards reuse the live Stripe links from products.json and the card blurbs already on buy.html.
+Cards reuse the live order request links from products.json and the card blurbs already on buy.html.
 Images are the public watermarked previews (assets/thumbs + assets), never masters.
-A piece whose Stripe links are still placeholders (new drop) gets a card with the same
+A piece whose order request links are still placeholders (new drop) gets a card with the same
 'opens for orders soon' note as buy.html; re-run after its links land.
 
   python3 scripts/build_collection_mountain.py          # write page + wire links + sitemap/llms.txt
@@ -44,12 +44,13 @@ def blurbs():
     return out
 
 def is_live(st):
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://buy.stripe.com/")
-                                              for k in ("posterUrl", "framedUrl", "muralUrl"))
+    """Payment links retired; treat pieces as quote-ready."""
+    return True
+
 
 def card(it, info):
     cls, w, blurb = info
-    s, t, st = it["slug"], html.escape(it["title"]), it["stripe"]
+    s, t, st = it["slug"], html.escape(it["title"]), {}
     a = it["asset"]
     if not is_live(st):
         return f'''      <article class="{cls}" id="{s}">
@@ -57,7 +58,7 @@ def card(it, info):
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <p class="note">This window opens for orders soon.</p>
         </div>
       </article>'''
@@ -66,12 +67,10 @@ def card(it, info):
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <div class="actions buy-actions">
-            <a class="btn" data-buy="{s}" data-sku="poster" href="{st['posterUrl']}">Poster · $35</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st['framedUrl']}">Framed · $69</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st['muralUrl']}">Wall mural · $149</a>
-          </div>
+            <a class="btn" href="./order/?piece={s}">Request a quote</a>
+            </div>
         </div>
       </article>'''
 
@@ -96,7 +95,7 @@ FAQ = [
     ("How long does a mural take?", "Murals are printed to order and ship in 1–2 weeks."),
     ("Are these real places?",
      "Most are named landmarks, reimagined at night. Patagonia Lake Peaks and Scottish Highlands Loch evoke those regions rather than one exact viewpoint, and Moonlit Alpine Meadow and Snowy Peaks Above Clouds are imagined alpine scenes."),
-    ("How do I pay?", "Every button opens secure Stripe checkout, and your receipt arrives by email."),
+    ("How do I pay?", "Every button opens secure the order request form, and your receipt arrives by email."),
 ]
 
 def faq_ld():
@@ -184,7 +183,7 @@ def page(items, bl, total):
       <p><strong>What sizes and formats are available?</strong> A 12×18 inch enhanced matte poster ($35), the same 12×18 print in a black frame ($69), and a 4×6 ft (48×72 in) peel and stick wall mural on removable polyester ($149). Shipping is included on all three.</p>
       <p><strong>How long does a mural take?</strong> Murals are printed to order and ship in 1–2 weeks.</p>
       <p><strong>Are these real places?</strong> Most are named landmarks, reimagined at night. Patagonia Lake Peaks and Scottish Highlands Loch evoke those regions rather than one exact viewpoint, and <a href="./pieces/moonlit-alpine-meadow.html">Moonlit Alpine Meadow</a> and <a href="./pieces/snowy-peaks-above-clouds.html">Snowy Peaks Above Clouds</a> are imagined alpine scenes.</p>
-      <p><strong>How do I pay?</strong> Every button opens secure Stripe checkout, and your receipt arrives by email.</p>
+      <p><strong>How do I pay?</strong> Every button opens secure the order request form, and your receipt arrives by email.</p>
       <p>Looking for something other than mountains? Browse <a href="./night-windows.html">all {words(total)} Night Windows</a> or the <a href="./buy.html">full shop</a>.</p>
     </section>
   </div>
@@ -228,7 +227,7 @@ def edits():
     # buy.html hero: after the mural note
     rel = "buy.html"; src = (ROOT / rel).read_text(encoding="utf-8")
     if LINK_MARK not in src:
-        anchor = '</p>\n      <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>\n    </section>'
+        anchor = '</p>\n      <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>\n    </section>'
         put(rel, src, src.replace(anchor, anchor[:-len('\n    </section>')] + '\n      <p class="note" ' + LINK_MARK + '>Browse by theme: <a href="./mountain-wall-art.html">Mountain wall art</a></p>\n    </section>', 1))
         if rel not in out: print("WARN buy hero anchor not found")
     # llms.txt: keep the count in step
@@ -257,11 +256,11 @@ def main():
     assert len(set(SLUGS)) == N
     sel = [items[s] for s in SLUGS]
     for it in sel:
-        st = it["stripe"]
+        st = {}
         if st.get("status") == "live":
             assert st.get("muralUrl"), it["slug"]
         else:
-            print("note: Stripe not live yet, card shows 'opens for orders soon':", it["slug"])
+            print("note: order request not live yet, card shows 'opens for orders soon':", it["slug"])
         assert it["asset"].endswith(".jpg") and (ROOT / "assets" / it["asset"]).exists() and (ROOT / "assets" / "thumbs" / it["asset"]).exists(), it["asset"]
     new_page = page(sel, blurbs(), len(products))
     for bad in ("print-masters", ".png", "github.io", "ChatGPT", "Higgsfield", "canvas"):

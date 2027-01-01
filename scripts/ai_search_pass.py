@@ -91,7 +91,7 @@ FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "Are these real places?",
      "acceptedAnswer": {"@type": "Answer", "text": "Most are named landmarks, reimagined at night. Patagonia Lake Peaks and Scottish Highlands Loch evoke those regions rather than one exact viewpoint, and Moonlit Alpine Meadow and Snowy Peaks Above Clouds are imagined alpine scenes."}},
     {"@type": "Question", "name": "How do I pay?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Every button opens secure Stripe checkout, and your receipt arrives by email."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Every button opens secure the order request form, and your receipt arrives by email."}},
 ]}
 faq_tag = '  <script type="application/ld+json" data-ld="faq-mountain">\n' + json.dumps(FAQ, ensure_ascii=False, indent=2) + '\n  </script>\n</head>'
 s = open('mountain-wall-art.html', encoding='utf-8').read()

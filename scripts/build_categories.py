@@ -549,7 +549,7 @@ def short_alt(cat: dict, row: dict) -> str:
 
 
 def is_live(st: dict) -> bool:
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://buy.stripe.com/")
+    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("./order/") or True  # quote mode
                                               for k in ("posterUrl", "framedUrl", "muralUrl"))
 
 
@@ -562,17 +562,15 @@ def place_line(c: dict) -> str:
 
 def buy_card(row: dict, cat: dict, bl: dict, suffix: str, p: str = "./") -> str:
     cls, w, blurb = bl.get(row["slug"], ("card", "1024", esc(cat.get("description", ""))))
-    s, t, st, a = row["slug"], esc(row["title"]), row.get("stripe", {}), row["asset"]
+    s, t, st, a = row["slug"], esc(row["title"]), row.get("order-request", {}), row["asset"]
     alt = esc(f"{short_alt(cat, row)}, {row['title']} {suffix}")
     img = (f'<a href="{p}pieces/{s}.html"><img src="{p}assets/thumbs/{a}" srcset="{p}assets/thumbs/{a} 600w, {p}assets/{a} {w}w" '
            f'sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 22rem" decoding="async" alt="{alt}" loading="lazy"></a>')
     pl = esc(place_line(row["categories"]))
     if is_live(st):
         buy = f'''          <div class="actions buy-actions">
-            <a class="btn" data-buy="{s}" data-sku="poster" href="{st['posterUrl']}">Poster · $35</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st['framedUrl']}">Framed · $69</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st['muralUrl']}">Wall mural · $149</a>
-          </div>'''
+            <a class="btn" href="./order/?piece={s}">Request a quote</a>
+            </div>'''
     else:
         buy = '          <p class="note">This window opens for orders soon.</p>'
     return f'''      <article class="{cls}" id="{s}">
@@ -748,7 +746,7 @@ def hub_page(products, catalog, bl, counts) -> str:
         <h3>Help choosing</h3>
         <ul>
           <li><a href="./guide-print-sizes.html">Print size guide</a><span>12×18 · 4×6 ft</span></li>
-          <li><a href="./how-it-works.html">How ordering works</a><span>Stripe</span></li>
+          <li><a href="./how-it-works.html">How ordering works</a><span>order request</span></li>
         </ul>
       </div>'''
     chips_r = "\n".join(f'        <button type="button" class="chip" data-group="region" data-value="{r["key"]}" aria-pressed="false">{esc(r["label"])} ({counts["region"][r["key"]]})</button>' for r in REGIONS)

@@ -308,7 +308,7 @@ def append_products(piece: dict) -> None:
                 "framedUrl": None,
                 "status": "placeholder",
             },
-            "stripe": {
+            "order-request": {
                 "posterUrl": None,
                 "framedUrl": None,
                 "status": "placeholder",
@@ -414,7 +414,7 @@ def buy_card(piece: dict, orientation: str) -> str:
         <img src="./assets/{piece['asset']}" alt="{piece['title']}" />
         <div class="meta">
           <h2>{piece['title']}</h2>
-          <p>Poster &amp; framed options — Stripe checkout pending connect approval.</p>
+          <p>Poster &amp; framed options — the order request form pending connect approval.</p>
           <a class="btn secondary" href="./pieces/{piece['slug']}.html">View piece</a>
         </div>
       </article>"""
@@ -549,7 +549,7 @@ def update_series_hub() -> None:
 {items}
     </ol>
     <p>New this drop: <a href="./pieces/banff-lake-louise-moon.html">Banff Lake Louise Moon</a>, <a href="./pieces/petra-treasury-night.html">Petra Treasury Night</a>, <a href="./pieces/kyoto-bamboo-moon.html">Kyoto Bamboo Moon</a>, <a href="./pieces/yosemite-half-dome-moon.html">Yosemite Half Dome Moon</a>, and <a href="./pieces/norwegian-stave-church-fjord.html">Norwegian Stave Church Fjord</a>.</p>
-    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. Stripe checkout is live for poster and framed prints.</p>
+    <p>Follow Night Shade Art on Instagram: <a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnightshadeart</a>. the order request form is live for poster and framed prints.</p>
     <p><a class="btn secondary" href="./guide-print-sizes.html">Print size guide</a> · <a class="btn secondary" href="./#gallery">Full gallery</a></p>
   </div>
   <footer class="site-footer">
@@ -587,7 +587,7 @@ def main() -> None:
     update_piece25_next()
     update_series_hub()
     print("\nDone. Review diffs, then commit + push when ready.")
-    print("Buy CTAs remain buy.html#slug until Stripe links are applied.")
+    print("Buy CTAs remain buy.html#slug until order request links are applied.")
 
 
 if __name__ == "__main__":

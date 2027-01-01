@@ -12,7 +12,7 @@ Namecheap DNS resolves (apex A → 185.199.108–111.153, `www` CNAME → `joshu
 
 **Live gallery:** https://moonlitwindows.com/ (www redirects to apex; https://joshuaofisrael.github.io/promptframed/ redirects to the custom domain).
 
-Canonicals, Open Graph, sitemap, robots.txt, Instagram captions, and Stripe Payment Link redirects all use `https://moonlitwindows.com/`.
+Canonicals, Open Graph, sitemap, robots.txt, Instagram captions, and quote-request thank-you redirects all use `https://moonlitwindows.com/`.
 
 Hosting stays **free GitHub Pages only**. No Porkbun. No paid Vercel unless Joshua asks.
 
@@ -81,4 +81,4 @@ moonlitwindows.com
 
 ## Reminder
 
-Do not buy a second domain. Do not invent Stripe or Printful product URLs. Buy buttons stay on-site (`buy.html` anchors) until real Payment Link / shop URLs are pasted into `products.json`.
+Do not buy a second domain. Do not invent payment or Printful product URLs. CTAs are quote requests (`/order/`); no on-site checkout.

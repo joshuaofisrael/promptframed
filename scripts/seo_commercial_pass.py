@@ -55,7 +55,7 @@ for f in sorted(glob.glob("pieces/*.html")):
     prod["offers"]=[{**of,"url":url,"seller":{"@type":"Organization","name":"Moonlit Windows","url":SITE+"/"},
         "shippingDetails":__import__("shipping_schema").shipping_details("framed")} for of in prod["offers"]]
     for of,kind in zip(prod["offers"],["poster","framed"]):
-        assert of["price"]==("35.00" if kind=="poster" else "69.00") and p["stripe"][kind+"Price"]==(2900 if kind=="poster" else 6900)
+        assert of["price"]==("35.00" if kind=="poster" else "69.00") and p["order-request"][kind+"Price"]==(2900 if kind=="poster" else 6900)
     s=s[:m.start(2)]+"\n"+json.dumps(ld,indent=2)+"\n  "+s[m.end(2):]
     if s!=o: open(f,"w").write(s); changed.append(f)
 items=[{"@type":"ListItem","position":i+1,"name":f'{p["title"]} poster & framed print',"url":f'{SITE}/pieces/{p["slug"]}.html'} for i,p in enumerate(P)]
@@ -63,7 +63,7 @@ img_sheet=SITE+"/assets/night-windows-contact-sheet.jpg"
 # index
 s=o=open("index.html").read()
 s=head(s,"Night Windows Art Posters & Framed Prints for Sale | Moonlit Windows",
- "Shop 50 moonlit landscape art prints: 12×18 posters $35, framed prints $69, shipping included. Night Windows by Night Shade Art, secure Stripe checkout.",img_sheet,
+ "Shop 50 moonlit landscape art prints: 12×18 posters $35, framed prints $69, shipping included. Night Windows by Night Shade Art, secure the order request form.",img_sheet,
  "Moonlit landscape posters ($35) and framed prints ($69), 12×18, shipping included.")
 s=nav(s); s=footer(s,"./")
 s=s.replace('<p>Windows into places you wish you were. Dreamy moonlit landscapes, printed as posters.</p>\n      <p class="soft-cta"><a class="btn" href="./buy.html">Want a poster? Buy at the link.</a>',
@@ -76,7 +76,7 @@ if s!=o: open("index.html","w").write(s); changed.append("index.html")
 # buy
 s=o=open("buy.html").read()
 s=head(s,"Shop Posters & Framed Prints: 50 Night Windows Art Prints | Moonlit Windows",
- "Shop Night Windows art posters ($35) and framed prints ($69), 12×18, shipping included. 50 moonlit landscapes incl. Meteora, Mount Fuji, Isle of Skye. Stripe checkout.",img_sheet)
+ "Shop Night Windows art posters ($35) and framed prints ($69), 12×18, shipping included. 50 moonlit landscapes incl. Meteora, Mount Fuji, Isle of Skye. the order request form.",img_sheet)
 s=nav(s); s=footer(s,"./")
 s=s.replace("<h1>Buy the print</h1>","<h1>Shop Posters &amp; Framed Prints</h1>\n      <p class=\"sale-line\">Night Windows art posters and framed prints for sale: $35 poster · $69 framed · 12×18 · shipping included.</p>",1)
 s=setld(s,{"@context":"https://schema.org","@graph":[
