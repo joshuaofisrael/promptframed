@@ -549,7 +549,7 @@ def short_alt(cat: dict, row: dict) -> str:
 
 
 def is_live(st: dict) -> bool:
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://order-request/")
+    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("./order/") or True  # quote mode
                                               for k in ("posterUrl", "framedUrl", "muralUrl"))
 
 
@@ -569,10 +569,8 @@ def buy_card(row: dict, cat: dict, bl: dict, suffix: str, p: str = "./") -> str:
     pl = esc(place_line(row["categories"]))
     if is_live(st):
         buy = f'''          <div class="actions buy-actions">
-            <a class="btn" data-buy="{s}" data-sku="poster" href="{st['posterUrl']}">Poster · $35</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st['framedUrl']}">Framed · $69</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st['muralUrl']}">Wall mural · $149</a>
-          </div>'''
+            <a class="btn" href="./order/?piece={s}">Request a quote</a>
+            </div>'''
     else:
         buy = '          <p class="note">This window opens for orders soon.</p>'
     return f'''      <article class="{cls}" id="{s}">

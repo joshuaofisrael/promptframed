@@ -44,12 +44,13 @@ def blurbs():
     return out
 
 def is_live(st):
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://order-request/")
-                                              for k in ("posterUrl", "framedUrl", "muralUrl"))
+    """Payment links retired; treat pieces as quote-ready."""
+    return True
+
 
 def card(it, info):
     cls, w, blurb = info
-    s, t, st = it["slug"], html.escape(it["title"]), it["order-request"]
+    s, t, st = it["slug"], html.escape(it["title"]), {}
     a = it["asset"]
     if not is_live(st):
         return f'''      <article class="{cls}" id="{s}">
@@ -57,7 +58,7 @@ def card(it, info):
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <p class="note">This window opens for orders soon.</p>
         </div>
       </article>'''
@@ -66,12 +67,10 @@ def card(it, info):
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <div class="actions buy-actions">
-            <a class="btn" data-buy="{s}" data-sku="poster" href="{st['posterUrl']}">Poster · $35</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st['framedUrl']}">Framed · $69</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st['muralUrl']}">Wall mural · $149</a>
-          </div>
+            <a class="btn" href="./order/?piece={s}">Request a quote</a>
+            </div>
         </div>
       </article>'''
 
@@ -228,7 +227,7 @@ def edits():
     # buy.html hero: after the mural note
     rel = "buy.html"; src = (ROOT / rel).read_text(encoding="utf-8")
     if LINK_MARK not in src:
-        anchor = '</p>\n      <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>\n    </section>'
+        anchor = '</p>\n      <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>\n    </section>'
         put(rel, src, src.replace(anchor, anchor[:-len('\n    </section>')] + '\n      <p class="note" ' + LINK_MARK + '>Browse by theme: <a href="./mountain-wall-art.html">Mountain wall art</a></p>\n    </section>', 1))
         if rel not in out: print("WARN buy hero anchor not found")
     # llms.txt: keep the count in step
@@ -257,7 +256,7 @@ def main():
     assert len(set(SLUGS)) == N
     sel = [items[s] for s in SLUGS]
     for it in sel:
-        st = it["order-request"]
+        st = {}
         if st.get("status") == "live":
             assert st.get("muralUrl"), it["slug"]
         else:

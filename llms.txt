@@ -1,12 +1,12 @@
 # Moonlit Windows
 
-> Moonlit Windows (moonlitwindows.com) presents Night Windows, a series of 84 moonlit landscape pictures as wall art. Request a print from a piece page or the order form; the studio replies by email with sizes and pricing. This site takes no payments. Moonlit Windows is a brand of Joshua Israel Ventures LLC. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Joshua Israel Ventures LLC.
+> Moonlit Windows (moonlitwindows.com) presents Night Windows, a series of 84 moonlit landscape pictures as wall art. Request a quote from a piece page or the quote form; the studio replies by email with sizes and pricing. This site takes no payments. Moonlit Windows is a brand of Joshua Israel Ventures LLC. Night Windows, Night Shade Art (Instagram @moonnightshadeart) and Prompt Framed are also brands of Joshua Israel Ventures LLC.
 
 ## Shop
 
 - [Home](https://moonlitwindows.com/): Gallery of all 84 Night Windows pieces with links to each piece page
-- [Night Windows prints](https://moonlitwindows.com/buy.html): Every piece with a link to its page and order request
-- [Order request](https://moonlitwindows.com/order/): Request a print; the studio replies by email with sizes and pricing
+- [Night Windows prints](https://moonlitwindows.com/buy.html): Every piece with a link to its page and quote request
+- [Quote request](https://moonlitwindows.com/order/): Request a quote; the studio replies by email with sizes and pricing
 - [Mountain wall art](https://moonlitwindows.com/mountain-wall-art.html): 19 moonlit mountain pieces (Matterhorn, Dolomites, Mount Fuji, Yosemite, Isle of Skye, the Great Wall and more) with a room guide and FAQ
 - [Peel and stick wall murals](https://moonlitwindows.com/peel-and-stick-wall-murals.html): 53 moonlit scenes picked for a feature wall as 4×6 ft (48×72 in) removable peel-and-stick wall murals, with measuring, wall prep and FAQ
 - [Lake and waterfall wall art](https://moonlitwindows.com/lake-wall-art.html): 27 moonlit lake and waterfall pieces, from Lake Como, Lake Bled, Hallstatt and Lake Louise to Plitvice, Iguazu and Victoria Falls, with a room guide and FAQ
@@ -60,7 +60,7 @@
 
 - [Print size guide](https://moonlitwindows.com/guide-print-sizes.html): How to choose a print size and frame colour for a room
 - [Moon poster for bedroom](https://moonlitwindows.com/moon-poster-bedroom.html): How to choose calm Night Windows wall art for a bedroom — size and viewing distance, soft themes (lakes, mountains, Japanese gardens, quiet canals), and eight specific pieces
-- [How it works](https://moonlitwindows.com/how-it-works.html): From piece page to order request to an email reply with sizes and pricing
+- [How it works](https://moonlitwindows.com/how-it-works.html): From piece page to quote request to an email reply with sizes and pricing
 
 ## About
 
@@ -69,8 +69,8 @@
 
 ## Legal
 
-- [Terms of Use and Sale](https://moonlitwindows.com/terms.html): Order requests, made-to-order printing, damaged or misprinted items, Florida law
-- [Privacy Policy](https://moonlitwindows.com/privacy.html): What is collected (order request form, fulfilment, Google Analytics, email) and how to make a privacy request
+- [Terms of Use and Sale](https://moonlitwindows.com/terms.html): Quote requests, made-to-order printing, damaged or misprinted items, Florida law
+- [Privacy Policy](https://moonlitwindows.com/privacy.html): What is collected (quote request form, fulfilment, Google Analytics, email) and how to make a privacy request
 - [Disclaimer](https://moonlitwindows.com/disclaimer.html): Colour and screen accuracy, watermarked previews, creator promo code commissions
 - [Editorial and AI image disclosure](https://moonlitwindows.com/disclosure.html): Night Windows pictures are generative AI images, selected and edited by the studio; editorial and sourcing policy for Moonlit Windows Editorial
 - [Image policy](https://moonlitwindows.com/image-policy.html): How AI-generated Night Windows pictures are labelled and credited; captions link here

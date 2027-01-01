@@ -389,4 +389,14 @@
     <image:image><image:loc>https://moonlitwindows.com/assets/01-moonlit-alpine-meadow.jpg</image:loc></image:image>
   </url>
   <url><loc>https://moonlitwindows.com/order/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://moonlitwindows.com/quote/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/thank-you/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/calming-bedroom-artwork/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/evening-lighting/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/gallery-wall-layout/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/hanging-heavy-frames/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/picture-frames-and-mats/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/print-paper-and-care/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://moonlitwindows.com/guides/wall-art-sizing/</loc><changefreq>weekly</changefreq></url>
 </urlset>

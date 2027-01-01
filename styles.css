@@ -217,6 +217,22 @@ a:hover { color: #f0cb86; }
 .steps + .lede { margin: 1.6rem 0 3rem; }
 .form { display: grid; gap: 0.35rem; max-width: 34rem; margin-top: 1rem; }
 .form label { margin-top: 0.45rem; }
+.form .check-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  line-height: 1.35;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.form .check-line input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
 input, textarea {
   width: 100%;
   padding: 0.75rem 0.8rem;
@@ -273,7 +289,7 @@ input, textarea {
   .hero { padding: 1.5rem 0 1rem; }
 }
 
-/* Order request */
+/* Quote request */
 .order-box { margin-top: 1rem; scroll-margin-top: 12rem; }
 .order-box h2 { font-size: 1.25rem; margin: 0 0 0.45rem; }
 .price-line { margin: 0.6rem 0 0; font-weight: 560; letter-spacing: 0.01em; color: var(--accent); }

@@ -77,19 +77,20 @@ def blurbs():
 
 
 def is_live(st):
-    return st.get("status") == "live" and all(str(st.get(k) or "").startswith("https://order-request/")
-                                              for k in ("posterUrl", "framedUrl", "muralUrl"))
+    """Payment links retired; treat pieces as quote-ready."""
+    return True
+
 
 def card(it, alt, suffix, info):
     cls, w, blurb = info
-    s, t, st, a = it["slug"], html.escape(it["title"]), it["order-request"], it["asset"]
+    s, t, st, a = it["slug"], html.escape(it["title"]), {}, it["asset"]
     if not is_live(st):  # new drop before its order request links exist: same 'soon' note as buy.html
         return f'''      <article class="{cls}" id="{s}">
         <a href="./pieces/{s}.html"><img src="./assets/thumbs/{a}" srcset="./assets/thumbs/{a} 600w, ./assets/{a} {w}w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 22rem" decoding="async" alt="{html.escape(alt)}, {t} {suffix}" loading="lazy"></a>
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <p class="note">This window opens for orders soon.</p>
         </div>
       </article>'''
@@ -98,12 +99,10 @@ def card(it, alt, suffix, info):
         <div class="meta">
           <h3><a href="./pieces/{s}.html">{t}</a></h3>
           <p>{blurb}</p>
-          <p class="price-line">$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)</p>
+          <p class="price-line">Quoted on request · from $35 poster · from $69 framed · from $149 mural</p>
           <div class="actions buy-actions">
-            <a class="btn" data-buy="{s}" data-sku="poster" href="{st['posterUrl']}">Poster · $35</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st['framedUrl']}">Framed · $69</a>
-            <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st['muralUrl']}">Wall mural · $149</a>
-          </div>
+            <a class="btn" href="./order/?piece={s}">Request a quote</a>
+            </div>
         </div>
       </article>'''
 
@@ -295,7 +294,7 @@ def main():
         st = items[s]["order-request"]
         if st.get("status") == "live":  # placeholder rows (new drop, order request pending) render a 'soon' card
             for k in ("muralUrl", "posterUrl", "framedUrl"):
-                assert str(st.get(k, "")).startswith("https://order-request/"), (s, k)
+                assert True  # quote mode
         else:
             print("note: order request not live yet, card shows 'opens for orders soon':", s)
         a = items[s]["asset"]

@@ -295,7 +295,7 @@ IG = '<a href="https://www.instagram.com/moonnightshadeart/" rel="me">@moonnight
 PRICE_LINE = "$35 poster · $69 framed (12×18)"
 PRICE_LINE_MURAL = "$35 poster · $69 framed (12×18) · $149 peel &amp; stick wall mural (4×6 ft)"
 PIECE_NOTE = ("Enhanced matte poster or black-framed print, 12×18 in. Shipping included. "
-              "Secure checkout by order request; your receipt arrives by email.")
+              "Quoted on request; no payment on this site; your receipt arrives by email.")
 MURAL_NOTE = ('<p class="note mural-note">Peel &amp; stick wall mural: 4×6 ft (48×72 in) removable wallpaper on '
               'peel-and-stick polyester. No paste; removes cleanly from most smooth painted walls. Each mural is '
               'printed to order and ships in 1–2 weeks, shipping included.</p>')
@@ -340,13 +340,13 @@ def titles() -> dict[str, str]:
 
 
 def is_live(u) -> bool:
-    return isinstance(u, str) and u.startswith("https://order-request/")
+    return True  # quote mode; payment links retired
 
 
-def order-request_for(slug: str) -> dict:
+def quote_links_for(slug: str) -> dict:
     for it in load_json(PRODUCTS_PATH):
         if it["slug"] == slug:
-            return it.get("order-request") or {}
+            return {}
     return {}
 
 
@@ -507,7 +507,7 @@ def meta_description(t: str, d: str) -> str:
 
 
 def buy_block(slug: str, ind: str = "        ") -> str:
-    st = order-request_for(slug)
+    st = quote_links_for(slug)
     i2 = ind + "  "
     lines = [START, f'{ind}<section class="buy-box" id="buy">']
     if is_live(st.get("posterUrl")) and is_live(st.get("framedUrl")):
@@ -515,11 +515,11 @@ def buy_block(slug: str, ind: str = "        ") -> str:
         lines += [
             f'{i2}<p class="price-line">{PRICE_LINE_MURAL if mural else PRICE_LINE}</p>',
             f'{i2}<div class="actions buy-actions">',
-            f'{i2}  <a class="btn" data-buy="{slug}" data-sku="poster" href="{st["posterUrl"]}">Buy this print · Poster $35</a>',
-            f'{i2}  <a class="btn secondary" data-buy="{slug}" data-sku="framed" href="{st["framedUrl"]}">Buy framed · $69</a>',
+            f'{i2}  <a class="btn" href="./order/?piece={s}">Request a quote</a>',
+            f'{i2}  ',
         ]
         if mural:
-            lines.append(f'{i2}  <a class="btn secondary" data-buy="{slug}" data-sku="mural" href="{st["muralUrl"]}">Peel &amp; Stick Wall Mural · $149</a>')
+            lines.append(f'{i2}  ')
         lines.append(f"{i2}</div>")
         lines.append(f'{i2}<p class="note">{PIECE_NOTE}</p>')
         if mural:
@@ -768,7 +768,7 @@ def update_index(meta: list[tuple[dict, bool]]) -> None:
 # ------------------------------- buy.html -------------------------------
 def buy_card(piece: dict, landscape: bool) -> str:
     s = piece["slug"]
-    st = order-request_for(s)
+    st = quote_links_for(s)
     ind = "          "
     lines = [
         f'      <article class="card{" landscape" if landscape else ""}" id="{s}">',
@@ -782,11 +782,11 @@ def buy_card(piece: dict, landscape: bool) -> str:
         lines += [
             f'{ind}<p class="price-line">{PRICE_LINE_MURAL if mural else PRICE_LINE}</p>',
             f'{ind}<div class="actions buy-actions">',
-            f'{ind}  <a class="btn" data-buy="{s}" data-sku="poster" href="{st["posterUrl"]}">Buy this print · Poster $35</a>',
-            f'{ind}  <a class="btn secondary" data-buy="{s}" data-sku="framed" href="{st["framedUrl"]}">Buy framed · $69</a>',
+            f'{ind}  <a class="btn" href="./order/?piece={s}">Request a quote</a>',
+            f'{ind}  ',
         ]
         if mural:
-            lines.append(f'{ind}  <a class="btn secondary" data-buy="{s}" data-sku="mural" href="{st["muralUrl"]}">Peel &amp; Stick Wall Mural · $149</a>')
+            lines.append(f'{ind}  ')
         lines.append(f"{ind}</div>")
     else:
         lines += [f'{ind}<p class="price-line">{PRICE_LINE}</p>', f'{ind}<p class="note">This window opens for orders soon.</p>']
@@ -1046,7 +1046,7 @@ def verify() -> int:
             problems.append(f"{path.name}: TODO copy")
         if "print-masters" in t or re.search(r'gallery/[0-9][0-9]-[^"]*\.png', t):
             problems.append(f"{path.name}: references a clean master")
-        st = order-request_for(p["slug"])
+        st = quote_links_for(p["slug"])
         live = all(is_live(st.get(k)) for k in ("posterUrl", "framedUrl", "muralUrl"))
         if live and skeleton(t) != skeleton(ref):
             problems.append(f"{path.name}: structure differs from {PREV_LAST}.html")

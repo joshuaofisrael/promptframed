@@ -6,22 +6,20 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-663R8VD62L');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Request a print | Moonlit Windows</title>
-  <meta name="description" content="Like this piece? Request a print and we will reply by email with sizes and pricing.">
-  
+  <title>Request a quote | Moonlit Windows</title>
+  <meta name="description" content="Request a quote for a Night Windows poster, framed print, or wall mural. We reply by email with a price. No payment is taken on this site.">
   <link rel="canonical" href="https://moonlitwindows.com/order/">
   <meta name="theme-color" content="#070b14">
   <meta property="og:site_name" content="Moonlit Windows">
-  <meta property="og:title" content="Request a print | Moonlit Windows">
-  <meta property="og:description" content="Like this piece? Request a print and we will reply by email with sizes and pricing.">
+  <meta property="og:title" content="Request a quote | Moonlit Windows">
+  <meta property="og:description" content="Request a quote for a Night Windows poster, framed print, or wall mural. We reply by email with a price. No payment is taken on this site.">
   <meta property="og:url" content="https://moonlitwindows.com/order/">
   <meta property="og:image" content="https://moonlitwindows.com/assets/night-windows-contact-sheet.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Request a print | Moonlit Windows">
-  <meta name="twitter:description" content="Like this piece? Request a print and we will reply by email with sizes and pricing.">
+  <meta name="twitter:title" content="Request a quote | Moonlit Windows">
+  <meta name="twitter:description" content="Request a quote for a Night Windows poster, framed print, or wall mural. We reply by email with a price. No payment is taken on this site.">
   <meta name="twitter:image" content="https://moonlitwindows.com/assets/night-windows-contact-sheet.jpg">
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@380;560;650&display=swap" rel="stylesheet">
@@ -30,9 +28,9 @@
 {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Request a print",
+    "name": "Request a quote",
     "url": "https://moonlitwindows.com/order/",
-    "description": "Like this piece? Request a print and we will reply by email with sizes and pricing."
+    "description": "Request a quote for a Night Windows poster, framed print, or wall mural. We reply by email with a price. No payment is taken on this site."
   }
   </script>
 </head>
@@ -79,7 +77,7 @@
         </details>
         <a href="../night-windows.html">The series</a>
         <a href="../blog/">Blog</a>
-        <a href="../order/">Request a print</a>
+        <a href="../order/">Request a quote</a>
         <a href="../guide-print-sizes.html">Print sizes</a>
         <a href="../how-it-works.html">How it works</a>
         <a href="../about.html">About</a>
@@ -88,12 +86,12 @@
         <script>document.addEventListener("click",function(e){document.querySelectorAll("details.nav-browse[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.nav-browse[open]").forEach(function(d){d.removeAttribute("open")})});</script>
       </nav>
     </header>
-    <p class="kicker">Order request</p>
-    <h1>Request a print</h1>
-    <p>Like this piece? Request a print and we will reply by email with sizes and pricing.</p>
-    <p>This site takes no payments. Tell us which piece you like, and we will reply by email.</p>
-    <form class="form" action="https://formsubmit.co/joshuaofisrael@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Moonlit Windows order request">
+    <p class="kicker">Quote request</p>
+    <h1>Request a quote</h1>
+    <p>No payment is taken on this site. Submit the form and we reply by email with a quoted price, then handle payment manually by invoice.</p>
+    <p>Guide prices (quoted on request): from $35 poster · from $69 framed (12×18) · from $149 peel &amp; stick wall mural (4×6 ft).</p>
+    <form class="form" action="https://formsubmit.co/4497ee41a1200e746e967998473d21da" method="POST">
+      <input type="hidden" name="_subject" value="Moonlit Windows quote request">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://moonlitwindows.com/thank-you/">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -101,34 +99,42 @@
       <input id="name" name="name" type="text" autocomplete="name" required>
       <label for="email">Email</label>
       <input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="piece">Piece</label>
-      <input id="piece" name="piece" type="text" required>
-      <label for="size">Preferred size or format</label>
-      <input id="size" name="size" type="text" autocomplete="off" placeholder="Poster, framed print, mural, or another size">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="6" required></textarea>
-      <button class="btn" type="submit">Send request</button>
-      <p>Requests are delivered to the studio inbox by FormSubmit. See our <a href="../privacy.html">privacy policy</a>.</p>
+      <label for="what_they_want">What they want</label>
+      <input id="what_they_want" name="what_they_want" type="text" required placeholder="Piece title and format (poster, framed, mural)">
+      <label for="details">Details / notes</label>
+      <textarea id="details" name="details" rows="6" placeholder="Size, shipping country, or other notes"></textarea>
+      <label class="check-line" for="quote_ack">
+        <input id="quote_ack" name="quote_ack" type="checkbox" value="yes" required>
+        This is a quote request, not a purchase. No payment is taken on this site.
+      </label>
+      <button class="btn" type="submit">Request a quote</button>
+      <p>Quote requests are delivered to the studio inbox by FormSubmit. See our <a href="../privacy.html">privacy policy</a>.</p>
     </form>
     <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var slug = params.get("piece");
+      var sku = params.get("sku") || params.get("format");
       if (!slug || !/^[a-z0-9-]+$/.test(slug)) return;
       fetch("../products.json").then(function (r) { return r.json(); }).then(function (list) {
         var item = (list || []).filter(function (p) { return p.slug === slug; })[0];
-        var field = document.getElementById("piece");
-        if (field) field.value = item ? item.title : slug;
+        var title = item ? item.title : slug;
+        var want = title + " — poster, framed print, or wall mural (please specify)";
+        if (sku === "poster") want = title + " — poster";
+        else if (sku === "framed") want = title + " — framed print";
+        else if (sku === "mural") want = title + " — peel & stick wall mural";
+        var field = document.getElementById("what_they_want");
+        if (field) field.value = want;
       }).catch(function () {
-        var field = document.getElementById("piece");
+        var field = document.getElementById("what_they_want");
         if (field && !field.value) field.value = slug;
       });
     })();
     </script>
   </div>
   <footer class="site-footer">
-    <div class="wrap"><div class="footer-shop"><a href="../order/">Request a print</a> · we reply by email with sizes and pricing</div>
-      <div><a href="../order/">Like this piece? Request a print.</a> · <a href="../">Gallery</a> · <a href="../blog/">Blog</a></div>
+    <div class="wrap"><div class="footer-shop"><a href="../order/">Request a quote</a> · quoted on request · from $35 / $69 / $149 guide</div>
+      <div><a href="../order/">Request a quote</a> · <a href="../">Gallery</a> · <a href="../blog/">Blog</a></div>
       <div><a href="https://www.instagram.com/moonnightshadeart/" rel="me">Night Shade Art on Instagram: @moonnightshadeart</a></div>
     </div>
     <div class="operated-by footer-legal"><p><a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../editorial.html">Editorial policy</a> · <a href="../image-policy.html">Image policy</a> · <a href="../disclaimer.html">Disclaimer</a></p></div>
